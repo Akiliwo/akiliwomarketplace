@@ -61,6 +61,7 @@
       <g:availability>in_stock</g:availability>
       <g:price>4.00 USD</g:price>
       <g:condition>new</g:condition>
+      <g:brand>Maxsuri</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Shop &gt; Soap &amp; Oral Care</g:product_type>
     </item>
@@ -73,6 +74,7 @@
       <g:availability>in_stock</g:availability>
       <g:price>25.00 USD</g:price>
       <g:condition>new</g:condition>
+      <g:brand>Maxsuri</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Shop &gt; Soap &amp; Oral Care</g:product_type>
     </item>
@@ -85,20 +87,9 @@
       <g:availability>in_stock</g:availability>
       <g:price>8.00 USD</g:price>
       <g:condition>new</g:condition>
+      <g:brand>Maxsuri</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Shop &gt; Soap &amp; Oral Care</g:product_type>
-    </item>
-    <item>
-      <g:id>maxsuri-6-in-1-coffee-10-sachets</g:id>
-      <g:title>Maxsuri 6-in-1 Coffee (10 sachets)</g:title>
-      <g:description>Premium 6-in-1 coffee blend with reishi mushroom, cordyceps and tongkat ali. Simply drink good coffee — rich, smooth and convenient for daily enjoyment. Premium 6-in-1 instant coffee blend. Contains reishi mushroom, cordyceps and tongkat ali. Rich flavor and smooth taste. Convenient single-serve sachets (10 per pack). These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.</g:description>
-      <g:link>https://www.akiliwomarketplace.com/p/maxsuri-6-in-1-coffee-10-sachets.html</g:link>
-      <g:image_link>https://www.akiliwomarketplace.com/images/maxsuri-6-in-1-coffee-10-sachets-1000.webp</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>15.00 USD</g:price>
-      <g:condition>new</g:condition>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Shop &gt; Herbal Wellness</g:product_type>
     </item>
     <item>
       <g:id>akiliwo-crystal-hair-removal</g:id>
@@ -150,6 +141,7 @@
       <g:availability>in_stock</g:availability>
       <g:price>23.00 USD</g:price>
       <g:condition>used</g:condition>
+      <g:brand>Department 56</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Shop &gt; Christmas &amp; Home</g:product_type>
     </item>
@@ -162,6 +154,7 @@
       <g:availability>in_stock</g:availability>
       <g:price>84.00 USD</g:price>
       <g:condition>used</g:condition>
+      <g:brand>Department 56</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Shop &gt; Christmas &amp; Home</g:product_type>
     </item>
@@ -175,6 +168,7 @@
       <g:availability>in_stock</g:availability>
       <g:price>90.00 USD</g:price>
       <g:condition>used</g:condition>
+      <g:brand>Department 56</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Shop &gt; Christmas &amp; Home</g:product_type>
     </item>
@@ -199,6 +193,7 @@
       <g:availability>in_stock</g:availability>
       <g:price>10.00 USD</g:price>
       <g:condition>used</g:condition>
+      <g:brand>V&amp;O Lanterns</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Shop &gt; Christmas &amp; Home</g:product_type>
     </item>

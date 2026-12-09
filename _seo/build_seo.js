@@ -197,7 +197,12 @@ fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSite
 // ---- Product feeds: Google Merchant Center (free Shopping listings) + Meta catalog (Facebook/Instagram) ----
 // Shipping and returns are set in the Merchant Center / Commerce Manager accounts, not here.
 // Products without a real photo are left out (both platforms reject them).
-const feed = PRODUCTS.filter(p => p.images.length && priceNum(p.price)).map(p => {
+// Makers named at the start of a product title (used as the feed brand).
+const TITLE_BRANDS = [[/^Maxsuri\b/, 'Maxsuri'], [/^Department 56\b/, 'Department 56'], [/^V&O\b/, 'V&O Lanterns']];
+// Google Merchant Center disapproved these ("Healthcare and medicine: misleading claims", Dec 2026);
+// they stay on the website and are only left out of the Google feed.
+const GOOGLE_EXCLUDED_IDS = new Set(['maxsuri-6-in-1-coffee-10-sachets']);
+const feed =PRODUCTS.filter(p => p.images.length && priceNum(p.price)).map(p => {
   return {
     id: p._id, p,
     title: p.title.slice(0, 150),
@@ -206,8 +211,9 @@ const feed = PRODUCTS.filter(p => p.images.length && priceNum(p.price)).map(p =>
     inStock: !isSold(p),
     price: `${priceNum(p.price)} USD`,
     condition: isUsed(p) ? 'used' : 'new',
-    // real brand only for Akiliwo's own products; others have none we can vouch for
-    brand: /^Akiliwo\b/.test(p.title) || p.featured ? 'Akiliwo' : '',
+    // real brand only: Akiliwo's own products, or a maker named in the product title
+    brand: /^Akiliwo\b/.test(p.title) || p.featured ? 'Akiliwo'
+      : (TITLE_BRANDS.find(([re]) => re.test(p.title)) || [, ''])[1],
     type: `${SECTION[p.category] || ''} > ${p.sub || ''}`,
     freeShipping: !!p.freeShipping,
     gtin: /^\d{8,14}$/.test(p.gtin || '') ? p.gtin : '',
@@ -215,7 +221,7 @@ const feed = PRODUCTS.filter(p => p.images.length && priceNum(p.price)).map(p =>
 });
 fs.writeFileSync(path.join(ROOT, 'google-shopping-feed.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>Akiliwo Marketplace</title>\n    <link>${SITE}/</link>\n    <description>Akiliwo Marketplace products</description>\n` +
-  feed.map(f => `    <item>
+  feed.filter(f => !GOOGLE_EXCLUDED_IDS.has(f.id)).map(f => `    <item>
       <g:id>${esc(f.id)}</g:id>
       <g:title>${esc(f.title)}</g:title>
       <g:description>${esc(f.desc)}</g:description>
@@ -224,7 +230,7 @@ fs.writeFileSync(path.join(ROOT, 'google-shopping-feed.xml'),
 ${f.images.slice(1).map(i => `      <g:additional_image_link>${esc(i)}</g:additional_image_link>\n`).join('')}      <g:availability>${f.inStock ? 'in_stock' : 'out_of_stock'}</g:availability>
       <g:price>${f.price}</g:price>
       <g:condition>${f.condition}</g:condition>
-${f.freeShipping ? `      <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>\n` : ''}${f.brand ? `      <g:brand>${f.brand}</g:brand>\n` : ''}${f.gtin ? `      <g:gtin>${f.gtin}</g:gtin>` : `      <g:identifier_exists>no</g:identifier_exists>`}
+${f.freeShipping ? `      <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>\n` : ''}${f.brand ? `      <g:brand>${esc(f.brand)}</g:brand>\n` : ''}${f.gtin ? `      <g:gtin>${f.gtin}</g:gtin>` : `      <g:identifier_exists>no</g:identifier_exists>`}
       <g:product_type>${esc(f.type)}</g:product_type>
     </item>`).join('\n') + `\n  </channel>\n</rss>\n`);
 // Meta's Commerce Policies prohibit ingestible supplements, so these sub-categories stay off
