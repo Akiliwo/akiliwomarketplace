@@ -56,6 +56,6 @@ receives the item with the sticker); each description now says the old price is 
 - DONE: condition confirmed (Dudden Cross Church used; DULU, SURI, coffee, Maxactive Plus, crystal pad, ear spoon new).
 - Dudden Cross Church: HIDDEN on the website on purpose (eBay only, $19.99 + buyer-paid calculated USPS Ground Advantage). Website sale only if it gets its own $14.99 shipping (needs a checkout change).
   Also open: light tested and works? dimensions?
-- DULU / SURI: storage instructions are not printed on the labels (shown as "ask us").
+- DONE 11 Dec 2026: storage text for all Maxsuri Global products (owner).
 - Coffee: best-before date (blank on the pack). Maxactive Plus: dates (box says "see inner label").
 - Maxactive Plus: use the FRONT photo only; the side/back photos print sexual-performance claims.
