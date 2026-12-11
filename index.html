@@ -518,7 +518,7 @@ footer ul a:hover{color:var(--gold-soft)}
       </div>
     </div>
     <div class="hero-shots anim d3" aria-label="Some of our products">
-      <a href="p/dulu-herbal-tonic-500ml.html"><div class="duo"><img src="images/dulu-herbal-tonic-500ml-500.webp" alt="DULU Herbal Tonic bottle" width="185" height="500"><img src="images/suri-herbal-drink-500ml-500.webp" alt="SURI Herbal Drink bottle" width="184" height="500"></div><span class="cap">DULU &amp; SURI herbal drinks · $35</span></a>
+      <a href="p/dulu-herbal-tonic-500ml.html"><div class="duo"><img src="images/dulu-herbal-tonic-front-500.webp" alt="DULU Herbal Tonic bottle" width="276" height="500"><img src="images/suri-herbal-drinks-front-500.webp" alt="SURI Herbal Drink bottle" width="391" height="500"></div><span class="cap">DULU &amp; SURI herbal drinks · $35</span></a>
       <a href="p/vintage-christmas-musical-carousel-merry-go-round-used.html"><img src="images/vintage-christmas-musical-carousel-500.webp" alt="Vintage Christmas musical carousel" loading="eager"><span class="cap">Christmas decor</span></a>
       <a href="p/jim-reeves-pure-gold-volume-one-vinyl-lp-record-used.html"><img src="images/lp-jim-reeves-pure-gold-v1-500.webp" alt="Jim Reeves Pure Gold vinyl record"><span class="cap">Books, vinyl, CDs &amp; DVDs</span></a>
     </div>
@@ -962,18 +962,20 @@ const PRODUCTS = [
     category:"shop",
     sub:"Herbal Wellness",
     title:"DULU Herbal Tonic (500ml)",
-    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
+    cond:"new",   // owner, 11 Dec 2026
     price:"$35.00",
-    images:["images/dulu-herbal-tonic-500ml-1000.webp"],
+    images:["images/dulu-herbal-tonic-front-1000.webp","images/dulu-herbal-tonic-back-label-1000.webp","images/dulu-herbal-tonic-side-1000.webp"],   // owner photos 11 Dec 2026
     emoji:"🌿",
-    desc:"Traditional herbal wellness drink made from roots, herbs and fruits. 500ml bottle.",
+    desc:"DULU Herbal Tonic, 500 ml bottle. The label describes it as a pure herbal mixture made from carefully selected herbal recipes. The front lists roots, herbs, vegetables, anti-oxidants and fruits, and says \"no hard-to-swallow pills\".",
     benefits:["Supports overall wellness and daily vitality","Helps support a healthy immune system","Provides natural antioxidant support","Supports healthy digestion and digestive comfort"],
-    // Leave a value "" until you have the real facts from the bottle: the page then tells buyers to ask you. Never guess.
+    // From the bottle label (owner photos, 11 Dec 2026). The label's "Uses" list makes health claims: not copied.
     facts:[
-      ["Ingredients", ""],          // OWNER TO FILL IN — list every ingredient, in order, exactly as on the bottle label. Do not invent ingredients.
-      ["How to use", ""],           // OWNER TO FILL IN — dosage, how often, with food or without, shake before use, etc. Do not invent dosage.
-      ["Shelf life and storage", ""], // OWNER TO FILL IN — shelf life, expiry / best-before date, and how to store it (e.g. refrigerate after opening). Do not invent shelf life.
-      ["Warnings", ""]              // OWNER TO FILL IN — who should not drink it, pregnancy / medication / allergy warnings, keep out of reach of children, etc. Do not invent warnings.
+      ["Ingredients (from the label)", "Herbs, Andrographis paniculata, herbal roots, Aloe, Olax subscorpioidea, Lepidium meyenii, etc."],
+      ["How to use (from the label)", "Shake well before you drink. Take 30 ml 2 times daily."],
+      ["Dates", "Printed on each bottle. The bottle in the photos expires January 2028."],
+      ["Storage", ""],   // not printed on the label: OWNER TO FILL IN
+      ["Warnings (from the label)", "Not for children under the age of 10."],
+      ["NAFDAC Reg. No.", "A7-100702L"]
     ],
     returnNote:"Opened herbal drinks cannot be returned unless they arrive damaged, defective, or not as described. Unopened items can be returned within 30 days.",
     link:"",
@@ -984,18 +986,21 @@ const PRODUCTS = [
     category:"shop",
     sub:"Herbal Wellness",
     title:"SURI Herbal Drink (500ml)",
-    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
+    cond:"new",   // owner, 11 Dec 2026
     price:"$35.00",
-    images:["images/suri-herbal-drink-500ml-1000.webp"],
+    images:["images/suri-herbal-drinks-front-1000.webp","images/suri-herbal-drinks-back-label-1000.webp","images/suri-herbal-drinks-side-1000.webp"],   // owner photos 11 Dec 2026
     emoji:"🍇",
-    desc:"Body-balancing herbal wellness drink crafted from a blend of traditional botanical ingredients to support overall well-being, healthy skin and daily vitality. 500ml bottle.",
+    desc:"SURI Herbal Drinks, 500 ml bottle. The front label calls it a body balancing herbal drink.",
     benefits:["Supports overall wellness and vitality","Helps maintain healthy skin appearance","Provides antioxidant support","Supports daily nutritional wellness"],
-    // SURI's own facts from the SURI bottle (do not copy DULU's). Leave "" until known.
+    // From the bottle label (owner photos, 11 Dec 2026). The label's "Uses" list makes health claims: not copied.
     facts:[
-      ["Ingredients", ""],          // OWNER TO FILL IN — list every ingredient, in order, exactly as on the bottle label. Do not invent ingredients.
-      ["How to use", ""],           // OWNER TO FILL IN — dosage, how often, etc. Do not invent dosage.
-      ["Shelf life and storage", ""], // OWNER TO FILL IN — shelf life, expiry / best-before date, and storage. Do not invent shelf life.
-      ["Warnings", ""]              // OWNER TO FILL IN — who should not drink it, pregnancy / medication / allergy warnings, etc. Do not invent warnings.
+      ["Ingredients (from the label)", "Asparagus, Urtica dioica, Xylopia, Ganoderma, Vitex, herbal roots, Ginseng, Ginkgo, Kava, Citrullus, Annona muricata (soursop)"],
+      ["How to use (from the label)", "Shake well before you drink. The label gives no serving amount: ask us."],
+      ["Who it is for (from the label)", "For adult male and female. Not for children under the age of 10."],
+      ["Kava liver warning", "SURI contains kava. In 2002 the U.S. FDA advised consumers that kava-containing dietary supplements may be associated with rare but severe liver injury. If you have liver problems, drink alcohol regularly, or take medicines that can affect the liver, ask your doctor before drinking SURI. Stop and see a doctor if you notice signs of liver trouble, such as yellow skin or eyes or brown urine."],
+      ["Dates", "Printed on each bottle. The bottle in the photos: made 2025/12/28, expires 2028/01/25."],
+      ["Storage", ""],   // not printed on the label: OWNER TO FILL IN
+      ["NAFDAC Reg. No.", "A7-100446L"]
     ],
     returnNote:"Opened herbal drinks cannot be returned unless they arrive damaged, defective, or not as described. Unopened items can be returned within 30 days.",
     link:"",
@@ -1020,12 +1025,20 @@ const PRODUCTS = [
     category:"shop",
     sub:"Herbal Wellness",
     title:"Maxactive Plus (125ml)",
-    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
+    cond:"new",   // owner, 11 Dec 2026
     price:"$15.00",
-    images:["images/maxactive-plus-125ml-1000.webp"],
+    images:["images/maxsuri-maxactive-plus-front-1000.webp"],   // owner: FRONT ONLY. Never add the side/back photos (they print sexual-performance claims).
     emoji:"🌱",
-    desc:"Premium men's wellness supplement formulated with carefully selected natural ingredients to support vitality, stamina and healthy lifestyle goals.",
-    benefits:["Supports men's overall wellness","Helps maintain daily vitality and energy","Supports an active and healthy lifestyle","Promotes general well-being","Provides nutritional support","Supports physical wellness and stamina","Helps maintain normal body functions","Supports overall health and vitality","Promotes a balanced and healthy lifestyle"],
+    desc:"Maxsuri Maxactive Plus, 125 ml, in its retail box. For adults only.",
+    benefits:[],
+    facts:[
+      ["Composition (from the box)", "Honey 60%, Ginseng 16%, Liriosma ovata 14%, Lepidium meyenii 10%"],
+      ["Directions", "Printed on the box (adults only)."],
+      ["Warnings (from the box)", "For adults only; not to be taken by anyone under 18. Keep out of reach of children."],
+      ["Dates", ""],   // box says "see inner label": OWNER TO FILL IN
+      ["NAFDAC Reg. No.", "A7-102755L"],
+      ["Box", "The retail box shows wear: creased and torn at the top."]
+    ],
     link:"",
     badge:"",
     disclaimer:"These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease."
@@ -1073,12 +1086,20 @@ const PRODUCTS = [
     category:"shop",
     sub:"Herbal Wellness",
     title:"Maxsuri 6-in-1 Coffee (10 sachets)",
-    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
+    cond:"new",   // owner, 11 Dec 2026
     price:"$15.00",
-    images:["images/maxsuri-6-in-1-coffee-10-sachets-1000.webp"],
+    images:["images/maxsuri-6in1-coffee-front-1000.webp","images/maxsuri-6in1-coffee-back-1000.webp"],   // owner photos 11 Dec 2026
     emoji:"☕",
-    desc:"Premium 6-in-1 coffee blend with reishi mushroom, cordyceps and tongkat ali. Simply drink good coffee — rich, smooth and convenient for daily enjoyment.",
-    benefits:["Premium 6-in-1 instant coffee blend","Contains reishi mushroom, cordyceps and tongkat ali","Rich flavor and smooth taste","Convenient single-serve sachets (10 per pack)"],
+    desc:"Maxsuri 6 in 1 Coffee \"with reishi mushroom, cordyceps and tongkat ali\" (as printed on the front). \"Simply Drink Good Coffee.\" One resealable pack of 10 sachets.",
+    benefits:[],
+    facts:[
+      ["Net weight (from the label)", "75 g (7.5 g x 10 sachets)"],
+      ["Ingredients (from the label)", "Instant coffee, non-dairy creamer, natural sweetener, tonka ali, cordyceps, reishi mushroom, ganoderma"],
+      ["How to make (from the label)", "1 sachet to 6 oz fresh filtered water; add more water to taste. Tastes great with milk or cream."],
+      ["Storage (from the label)", "Store in a cool and dry place."],
+      ["Best before", ""],   // blank on the pack in the photo: OWNER TO FILL IN
+      ["Made for", "Maxsuri Global Limited"]
+    ],
     link:"",
     badge:"",
     disclaimer:"These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease."
@@ -1113,13 +1134,13 @@ const PRODUCTS = [
     category:"shop",
     sub:"Beauty & Health",
     title:"Akiliwo Crystal Hair Removal",
-    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
+    cond:"new",   // owner, 11 Dec 2026
     price:"$10.99",
     freeShipping:true,
-    images:["images/crystal-hair-removal-pad-1000.webp","images/crystal-hair-removal-1000.webp"],   // photo 1 = frame from the demo video (the actual pad); packaging last
+    images:["images/crystal-hair-pad-front-1000.webp","images/crystal-hair-pad-back-1000.webp","images/crystal-hair-removal-pad-1000.webp","images/crystal-hair-removal-1000.webp"],   // owner photos 11 Dec 2026 first, older photos after
     emoji:"💎",
     desc:"Smooth skin in seconds with no razor, no wax and no creams. This reusable crystal hair eraser has a fine nano-crystal surface that gently buffs hair away and exfoliates as you glide it over your skin in small circles. Rinse it, let it dry, and it's ready to use again.",
-    benefits:["Removes hair on arms, legs and other body areas in minutes", "Gentle, virtually painless circular motion: no blades, no nicks or cuts", "Exfoliates as it works, leaving skin feeling soft and smooth", "No chemicals, creams or wax, and no batteries or charging", "Reusable: just rinse with water, dry and use again", "Compact and travel-friendly, perfect for quick touch-ups", "Available in two colors: pink or blue", "Tip: use on clean, dry skin, avoid irritated or broken skin, and moisturize afterward"],
+    benefits:["Removes hair on arms, legs and other body areas in minutes", "Gentle, virtually painless circular motion: no blades, no nicks or cuts", "Exfoliates as it works, leaving skin feeling soft and smooth", "No chemicals, creams or wax, and no batteries or charging", "Reusable: just rinse with water, dry and use again", "Compact and travel-friendly, perfect for quick touch-ups", "Colour: lilac/purple (as in the photos)", "Printed on the side: Akiliwo Market Place LLC, Crystal Hair Pad", "Tip: use on clean, dry skin, avoid irritated or broken skin, and moisturize afterward"],
     link:"https://buy.stripe.com/3cI5kEemX2BOfuOguX6sw04",
     directCardLink:true,   // "Buy now with card" goes straight to the payment link above (it has free shipping set in Stripe)
     badge:"Free shipping",
@@ -1131,15 +1152,14 @@ const PRODUCTS = [
     category:"shop",
     sub:"Beauty & Health",
     title:"Y38 Wireless Ear Cleaner with Camera",
-    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
+    cond:"new",   // owner, 11 Dec 2026
     price:"$12.99",
     freeShipping:true,
-    images:["images/y38-ear-cleaner-front-1000.webp", "images/y38-ear-cleaner-side-1000.webp", "images/y38-ear-cleaner-back-1000.webp"],
-    boxPhotosOnly:true,   // these photos show only the box: the page shows "Photo coming soon" first. Remove this line once a real photo of the device is first in images.
+    images:["images/wireless-visual-ear-spoon-device-1000.webp","images/wireless-visual-ear-spoon-box-1000.webp","images/wireless-visual-ear-spoon-box-back-1000.webp"],   // owner photos 11 Dec 2026: device first, box last
     emoji:"👂",
-    desc:"Stop cleaning your ears blind. The Y38 has a tiny camera in the tip that streams a live view to your phone over Wi-Fi, so you can see exactly what you're doing and clean gently and precisely. Snap photos with one tap, too.",
+    desc:"Wireless visual ear spoon, model Y38. A tiny camera in the tip sends the picture to a phone app over Wi-Fi (QR codes to download the app are on the box). In the box: the ear spoon, a set of replacement tips and a USB charging cable.",
     benefits:["Built-in camera streams a live HD view to your phone at 30 fps", "Wireless: connects over 2.4 GHz Wi-Fi to a phone app for iPhone and Android (QR code on the box)", "Take a picture with one tap to save or share", "Cordless design, powered by 5V USB", "Slim, lightweight handle with simple one-button control",
-    "Model Y38, CE, FCC and RoHS marked", "Color: white", "Safety: clean gently near the opening of the ear canal and never push deep. Don't use with ear pain, infection or a perforated eardrum. Children should use it only with adult supervision."],
+    "In the box: ear spoon, replacement tips and USB charging cable", "Model Y38, CE, FCC and RoHS marked", "Color: white", "Safety: clean gently near the opening of the ear canal and never push deep. Don't use with ear pain, infection or a perforated eardrum. Children should use it only with adult supervision."],
     link:"https://buy.stripe.com/eVqdRafr11xKfuOa6z6sw05",
     directCardLink:true,   // "Buy now with card" goes straight to the payment link above (it has free shipping set in Stripe)
     badge:"Free shipping",
@@ -1185,7 +1205,7 @@ const PRODUCTS = [
     sub:"Christmas & Home",
     title:"Department 56 Christmas Bells #98711 - 1996 Special Event Piece - Used",
     price:"$84.00",
-    images:["images/dept56-dickens-village-bell-tower-1000.webp"],
+    images:["images/christmas-bells-in-box-1000.webp","images/dept56-dickens-village-bell-tower-1000.webp","images/christmas-bells-box-1000.webp"],   // owner photos 11 Dec 2026: piece first, older photo, box last
     emoji:"🔔",
     desc:"\"Christmas Bells\", Department 56's 1996 Special Event Piece from the Heritage Village Collection (item #98711): a snow-capped bell tower with a real hanging bell, snowy evergreen trees, and children pulling the rope to ring in Christmas. Handpainted porcelain accessory for any collector's holiday village display. Comes in its original box.",
     benefits:["Department 56 Heritage Village Collection, \"Christmas Bells\" #98711", "1996 Special Event Piece, handpainted porcelain", "Snow-capped bell tower with a hanging metal bell", "Children gathered to ring the bell, with snowy evergreen trees", "Comes in its original box; the box shows some shelf wear", "Pre-owned: questions welcome before you buy."],
@@ -1195,6 +1215,25 @@ const PRODUCTS = [
       ["What's included", "The porcelain piece, and the original box (box shows some shelf wear)."]
     ],
     condition:"",   // OWNER TO FILL IN — chips, cracks, repairs, missing pieces, or "No chips or cracks found" if that is true
+    link:"",
+    badge:""
+  },
+  {
+    category:"shop",
+    sub:"Christmas & Home",
+    title:"Department 56 Dudden Cross Church - Dickens' Village Series - Heritage Village Collection",
+    hidden:true,   // HIDDEN until the owner gives the price (owner, 11 Dec 2026). Set price, then delete this line.
+    cond:"used",   // owner, 11 Dec 2026
+    price:"",      // OWNER TO FILL IN — do not invent
+    images:["images/dudden-cross-church-in-box-1000.webp","images/dudden-cross-church-foam-box-1000.webp","images/dudden-cross-church-box-1000.webp"],   // item first, box last
+    emoji:"⛪",
+    desc:"\"Dudden Cross Church\", Department 56 Heritage Village Collection, Dickens' Village Series. Handpainted porcelain. A red-brick church with a green roof, arched windows and holly garlands, shown in its original foam packaging with its light cord.",
+    benefits:["Department 56 Heritage Village Collection, Dickens' Village Series", "\"Dudden Cross Church\", item #5834-3 (on the box)", "Handpainted porcelain lighted building, light cord included in the packaging", "Pre-owned: the outer box shows shelf wear (see photos)"],
+    details:[
+      ["Item number (on the box)", "5834-3"],
+      ["Light tested and works", ""],   // OWNER TO CONFIRM
+      ["Dimensions", ""]                // OWNER TO FILL IN — do not guess
+    ],
     link:"",
     badge:""
   },
@@ -1234,11 +1273,10 @@ const PRODUCTS = [
     sub:"Christmas & Home",
     title:"V&O Coach Lantern & 30\" Shepherd's Hook - Used",
     price:"$10.00",
-    images:["images/vo-coach-lantern-shepherds-hook-1000.webp"],
-    boxPhotosOnly:true,   // the photo shows only the box. Remove once a real photo of the lantern is first in images.
+    images:["images/coach-lantern-and-shepherds-hook-1000.webp"],   // owner photo 11 Dec 2026 (old box-only photo removed)
     emoji:"🏮",
-    desc:"Add old-fashioned warm light to your garden, patio or porch. This V&O Lanterns set pairs an 8\" coach-style oil lantern with a 30\" shepherd's hook that pushes into the ground, so the lantern hangs from its support chain wherever you want it.",
-    benefits:["Set includes: 1 x 8\" coach lantern and 1 x 30\" shepherd's hook (per the box)", "Oil lantern with wick tube, wick height adjustment wheel, oil reservoir and fuel funnel", "Shepherd's hook with curved and straight sections, ground spike and support chain", "Great for gardens, patios, walkways and camping", "Safety: never leave a burning lantern unattended; keep fuel away from children", "Pre-owned: the box shows wear. Please ask us about the contents before you buy."],
+    desc:"Add old-fashioned warm light to your garden, patio or porch. This V&O Lanterns set pairs an 8\" coach-style lantern with a 30\" shepherd's hook. The box says it burns citronella lamp fuel and is \"great for deck & patio\". Copper-colour lantern shown out of the box with the black hook.",
+    benefits:["Set includes: 1 x 8\" coach lantern and 1 x 30\" shepherd's hook (per the box)", "Oil lantern with wick tube, wick height adjustment wheel, oil reservoir and fuel funnel", "Shepherd's hook with curved and straight sections, ground spike and support chain", "Great for gardens, patios, walkways and camping", "Safety: never leave a burning lantern unattended; keep fuel away from children", "Pre-owned: the box shows wear. Please ask us about the contents before you buy.", "An old McGuckin Hardware price sticker ($14.99 / $8.99) is on the box. That is not our price; ours is $10.00."],
     link:"",
     badge:""
   },
@@ -1344,17 +1382,17 @@ const PRODUCTS = [
     sub:"Fiction & Mystery",
     title:"Louise Penny - The Brutal Telling - Hardcover - Chief Inspector Gamache Mystery",
     price:"$6.00",
-    images:["images/louise-penny-the-brutal-telling-1000.webp"],
+    images:["images/the-brutal-telling-front-1000.webp","images/the-brutal-telling-back-1000.webp","images/the-brutal-telling-spine-1000.webp"],   // owner photos 11 Dec 2026
     emoji:"📚",
-    desc:"A stranger is found murdered in the village bistro, and Chief Inspector Armand Gamache is called back to the peaceful Quebec village of Three Pines, where everyone seems to have something to hide. The fifth book in Louise Penny's beloved Chief Inspector Gamache series, from the #1 New York Times bestselling author.",
-    benefits:["Hardcover with dust jacket", "Book 5 of the Chief Inspector Gamache series", "Set in the cozy but secretive village of Three Pines, Quebec", "Perfect for fans of atmospheric mysteries and crime fiction", "Pre-owned: see photo for condition"],
+    desc:"The Brutal Telling by Louise Penny, a Chief Inspector Gamache novel. Hardcover with dust jacket. The back of the jacket carries press praise for the award-winning Chief Inspector Gamache novels; the spine shows the Minotaur Books logo.",
+    benefits:["Hardcover with dust jacket", "A Chief Inspector Gamache novel", "Pre-owned: see photos for condition"],
     details:[
       ["Author", "Louise Penny"],
       ["Format", "Hardcover with dust jacket"],
-      ["ISBN", ""],              // OWNER TO FILL IN
+      ["ISBN", "978-0-312-37703-8 (printed on the back)"],
       ["Publication year", ""]   // OWNER TO FILL IN
     ],
-    condition:"",   // OWNER TO FILL IN — grade (Very Good / Good / Acceptable) + wear, marks, dust jacket condition, whether pages are clean
+    condition:"The back of the dust jacket shows light surface scuffs, and the barcode is a sticker (see photos).",   // owner can add a grade (Very Good / Good / Acceptable)
     link:"",
     badge:""
   },
