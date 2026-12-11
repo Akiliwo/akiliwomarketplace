@@ -327,7 +327,6 @@ CATALOG = {
 SKIP = {
     "Kids' Pajama Set — Blue (Top & Bottom)": "website shows a sample drawing, not a real photo",
     "Kids' Pajama Set — Pink (Top & Bottom)": "website shows a sample drawing, not a real photo",
-    "Big Boxed Special - Used Book / DVD / CD Bundle Lot - Sale": "no photo; contents of the bundle unknown",
     "Broken Little - Used Book - Memoir / Fiction - $5.00": "no photo or author yet (owner weighed 'Broken Little Believer' at 17.34 oz)",
     "Bill O'Reilly - Used Book - Book #2 - Bestselling History Series": "no photo; exact book unknown",
 }

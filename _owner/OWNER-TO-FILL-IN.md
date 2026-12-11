@@ -18,9 +18,6 @@ with the phone number. Fill the value in, then run `node _seo/build_seo.js` and 
 ## Books
 - Louise Penny – The Brutal Telling: ISBN · publication year · condition grade (Very Good / Good / Acceptable) + wear, marks, dust jacket, clean pages
 
-## Big Boxed Special ($10)
-- Hidden from the shop (`hidden:true`). To bring it back: real photo of the box and contents laid out, full list of every book / DVD / CD (title + format), total number of items, condition note. Then delete the `hidden:true` line.
-
 ## Christmas delivery date
 - `assets/shop-config.js` → `AKILIWO_CHRISTMAS_ORDER_BY = ''`: your real last ORDER date for Christmas delivery (e.g. `'2026-12-15'`). USPS's 2026 ship-by date for Ground Advantage (lower 48) is Thursday, December 17. While empty, the site tells buyers to order as soon as possible and gives the USPS date.
 
