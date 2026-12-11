@@ -39,7 +39,9 @@ const slug = s => String(s).toLowerCase().replace(/&/g, 'and').replace(/['’]/g
 const bold = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const plain = s => String(s || '').replace(/\*\*/g, '');
 const priceNum = s => { const m = String(s || '').replace(/,/g, '').match(/\d+(\.\d+)?/); return m ? Number(m[0]).toFixed(2) : null; };
-const isUsed = p => /\b(used|pre-owned)\b/i.test([p.title, p.badge, p.desc, ...(p.benefits || [])].join(' '));
+const isUsed = p => p.cond === 'used' || /\b(used|pre-owned)\b/i.test([p.title, p.badge, p.desc, ...(p.benefits || [])].join(' '));
+// 'used' / 'new' only when the owner said so (title, description or cond field); otherwise 'unknown' (never guess)
+const condOf = p => isUsed(p) ? 'used' : (p.cond === 'new' ? 'new' : 'unknown');
 const isSold = p => /sold/i.test(p.badge || '');
 const SECTION = {shop: 'Shop', books: 'Books & Media', digital: 'Digital'};
 // card checkout Worker address from assets/shop-config.js ('' = not set up yet: keep card link / WhatsApp buttons)
@@ -77,18 +79,23 @@ PRODUCTS.forEach(p => {
   usedIds.add(id);
   p._id = id;
 });
+// Images shown to Google / Facebook / link previews: same order as the website gallery.
+// boxPhotosOnly products start with the "Photo coming soon" tile (same as the website), box photos after it.
+const COMING_SOON = 'images/photo-coming-soon-1000.webp';
+const shareImages = p => p.boxPhotosOnly ? [COMING_SOON, ...(p.images || [])] : (p.images || []);
 function productLD(p) {
   const opts = (p.formats && p.formats.length) ? p.formats : [{price: p.price, link: p.link}];
   const offers = opts.map(o => priceNum(o.price)).filter(Boolean).map(price => {
     const o = {'@type': 'Offer', price, priceCurrency: 'USD', url: p._url,
       availability: isSold(p) ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
       seller: {'@type': 'Organization', name: 'Akiliwo Marketplace'}};
-    if (isUsed(p)) o.itemCondition = 'https://schema.org/UsedCondition';
+    if (condOf(p) === 'used') o.itemCondition = 'https://schema.org/UsedCondition';
+    if (condOf(p) === 'new') o.itemCondition = 'https://schema.org/NewCondition';
     return o;
   });
   const ld = {'@context': 'https://schema.org', '@type': p.category === 'books' && /book/i.test(p.sub || '') ? ['Product', 'Book'] : 'Product',
     name: p.title, description: summary(p), category: p.sub || SECTION[p.category], url: p._url};
-  if (p.images && p.images.length) ld.image = p.images.map(abs);
+  if (shareImages(p).length) ld.image = shareImages(p).map(abs);
   if (p.author) ld.author = {'@type': 'Person', name: p.author};
   if (offers.length) ld.offers = offers.length === 1 ? offers[0] : offers;
   return ld;
@@ -123,7 +130,8 @@ function details(p) {
 const ASK = 'Not listed here yet — ask us and we\'ll check for you: call or text <a href="tel:+17207994089">+1 720 799 4089</a>.';
 const dl = rows => `<dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v ? esc(v) : `<span class="askus">${ASK}</span>`}</dd>`).join('')}</dl>`;
 function conditionHTML(p) {
-  if (!isUsed(p)) return '<p><b>New.</b></p>';
+  if (condOf(p) === 'new') return '<p><b>New.</b></p>';
+  if (condOf(p) === 'unknown') return `<p class="askus">Not listed here yet — ask us and we'll confirm: call or text <a href="tel:+17207994089">+1 720 799 4089</a>.</p>`;
   return `<p><b>Used / pre-owned.</b> ${p.condition ? esc(p.condition) : 'Please look closely at the photos. Want more photos or a closer look at any wear before you buy? Just ask: call or text <a href="tel:+17207994089">+1 720 799 4089</a>.'}</p>`;
 }
 const stars = n => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
@@ -204,7 +212,7 @@ function page(p) {
 <meta property="og:url" content="${p._url}">
 <meta property="og:title" content="${esc(p.title)} — ${esc(p.price)}">
 <meta property="og:description" content="${esc(summary(p))}">
-${imgs[0] ? `<meta property="og:image" content="${abs(imgs[0])}">\n` : ''}<meta name="twitter:card" content="summary_large_image">
+${shareImages(p)[0] ? `<meta property="og:image" content="${abs(shareImages(p)[0])}">\n` : ''}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c4434">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script type="application/ld+json">${JSON.stringify(crumbs)}</script>
@@ -279,12 +287,13 @@ const today = new Date().toISOString().slice(0, 10);
 const urlXml = (loc, imgs) => `  <url>\n    <loc>${esc(loc)}</loc>\n    <lastmod>${today}</lastmod>\n${(imgs || []).map(i => `    <image:image><image:loc>${esc(abs(i))}</image:loc></image:image>\n`).join('')}  </url>`;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
-  [urlXml(SITE + '/'), ...['shop.html', 'shipping.html', 'privacy.html', 'terms.html'].map(f => urlXml(`${SITE}/${f}`)), ...PRODUCTS.map(p => urlXml(p._url, p.images))].join('\n') + '\n</urlset>\n');
+  [urlXml(SITE + '/'), ...['shop.html', 'shipping.html', 'privacy.html', 'terms.html'].map(f => urlXml(`${SITE}/${f}`)), ...PRODUCTS.map(p => urlXml(p._url, shareImages(p)))].join('\n') + '\n</urlset>\n');
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 // ---- Product feeds: Google Merchant Center (free Shopping listings) + Meta catalog (Facebook/Instagram) ----
 // Shipping and returns are set in the Merchant Center / Commerce Manager accounts, not here.
-// Products without a real photo are left out (both platforms reject them).
+// Products with no photo at all are left out. boxPhotosOnly products lead with the "Photo coming soon" tile
+// (owner's instruction, Dec 2026) — Google/Meta may flag that tile as a placeholder image.
 // Makers named at the start of a product title (used as the feed brand).
 const TITLE_BRANDS = [[/^Maxsuri\b/, 'Maxsuri'], [/^Department 56\b/, 'Department 56'], [/^V&O\b/, 'V&O Lanterns']];
 // Google Merchant Center disapproved these ("Healthcare and medicine: misleading claims", Dec 2026);
@@ -295,10 +304,10 @@ const feed =PRODUCTS.filter(p => p.images.length && priceNum(p.price)).map(p => 
     id: p._id, p,
     title: p.title.slice(0, 150),
     desc: plain([p.desc || [p.tagline, ...(p.story || [])].filter(Boolean).join(' '), ...(p.benefits || []), p.disclaimer].filter(Boolean).map(t => /[.!?…]$/.test(t.trim()) ? t.trim() : t.trim() + '.').join(' ')).replace(/\s+/g, ' ').slice(0, 4900),
-    images: p.images.slice(0, 10).map(abs),
+    images: shareImages(p).slice(0, 10).map(abs),
     inStock: !isSold(p),
     price: `${priceNum(p.price)} USD`,
-    condition: isUsed(p) ? 'used' : 'new',
+    condition: condOf(p),   // 'unknown' -> left out of the Google feed line; Meta needs a value (see below)
     // real brand only: Akiliwo's own products, or a maker named in the product title
     brand: /^Akiliwo\b/.test(p.title) || p.featured ? 'Akiliwo'
       : (TITLE_BRANDS.find(([re]) => re.test(p.title)) || [, ''])[1],
@@ -317,8 +326,7 @@ fs.writeFileSync(path.join(ROOT, 'google-shopping-feed.xml'),
       <g:image_link>${esc(f.images[0])}</g:image_link>
 ${f.images.slice(1).map(i => `      <g:additional_image_link>${esc(i)}</g:additional_image_link>\n`).join('')}      <g:availability>${f.inStock ? 'in_stock' : 'out_of_stock'}</g:availability>
       <g:price>${f.price}</g:price>
-      <g:condition>${f.condition}</g:condition>
-${f.freeShipping ? `      <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>\n` : ''}${f.brand ? `      <g:brand>${esc(f.brand)}</g:brand>\n` : ''}${f.gtin ? `      <g:gtin>${f.gtin}</g:gtin>` : `      <g:identifier_exists>no</g:identifier_exists>`}
+${f.condition === 'unknown' ? '' : `      <g:condition>${f.condition}</g:condition>\n`}${f.freeShipping ? `      <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>\n` : ''}${f.brand ? `      <g:brand>${esc(f.brand)}</g:brand>\n` : ''}${f.gtin ? `      <g:gtin>${f.gtin}</g:gtin>` : `      <g:identifier_exists>no</g:identifier_exists>`}
       <g:product_type>${esc(f.type)}</g:product_type>
     </item>`).join('\n') + `\n  </channel>\n</rss>\n`);
 // Meta's Commerce Policies prohibit ingestible supplements, so these sub-categories stay off
@@ -337,16 +345,17 @@ const feedJpg = url => {
 const csv = v => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
 fs.writeFileSync(path.join(ROOT, 'facebook-catalog.csv'),
   ['id,title,description,availability,condition,price,link,image_link,additional_image_link,brand,product_type,gtin',
-   ...feed.filter(f => !META_EXCLUDED_SUBS.has(f.p.sub)).map(f => [f.id, f.title, f.desc, f.inStock ? 'in stock' : 'out of stock', f.condition, f.price, f.p._url,
+   // Meta needs a condition: products whose condition the owner hasn't confirmed stay out until he does
+   ...feed.filter(f => !META_EXCLUDED_SUBS.has(f.p.sub) && f.condition !== 'unknown').map(f => [f.id, f.title, f.desc, f.inStock ? 'in stock' : 'out of stock', f.condition, f.price, f.p._url,
      feedJpg(f.images[0]), f.images.slice(1).map(feedJpg).join(','), f.brand || 'Akiliwo Marketplace', f.type, f.gtin].map(csv).join(','))].join('\n') + '\n');
 
 // ---- checkout data: Facebook/Instagram shop "Buy" sends buyers to checkout.html?products=<id>:<qty>,...
 // The ids are the feed ids above, so checkout.html can look each product up here.
 fs.writeFileSync(path.join(ROOT, 'assets', 'checkout-products.json'), JSON.stringify(Object.fromEntries(PRODUCTS.filter(p => priceNum(p.price)).map(p => [p._id, {
   title: p.title, price: priceNum(p.price), page: `p/${p._slug}.html`,
-  image: p.images[0] ? imgVariant(p.images[0], 200) : '',
+  image: shareImages(p)[0] ? imgVariant(shareImages(p)[0], 200) : '',
   // full-size photo for the card checkout page (JPEG copy when one exists)
-  photo: p.images[0] ? (fs.existsSync(path.join(ROOT, 'images/feed', path.basename(p.images[0], '.webp').replace(/-1000$/, '') + '.jpg')) ? `images/feed/${path.basename(p.images[0], '.webp').replace(/-1000$/, '')}.jpg` : p.images[0]) : '',
+  photo: shareImages(p)[0] ? (fs.existsSync(path.join(ROOT, 'images/feed', path.basename(shareImages(p)[0], '.webp').replace(/-1000$/, '') + '.jpg')) ? `images/feed/${path.basename(shareImages(p)[0], '.webp').replace(/-1000$/, '')}.jpg` : shareImages(p)[0]) : '',
   link: ((p.formats && p.formats[0] && p.formats[0].link) || p.link || '').trim(),
   sold: isSold(p),
   ...(stockOf(p) ? {maxQty: stockOf(p)} : {}),

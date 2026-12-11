@@ -945,6 +945,8 @@ footer ul a:hover{color:var(--gold-soft)}
                for photos" tile is shown first. Remove it once a real photo of the item is first in images.
    - facts:    optional [["Ingredients", ""], ...] sections on the product page; "" = "ask us" (never guess).
    - details:  optional [["Dimensions", ""], ...] rows on the product page; "" = "ask us" (never guess).
+   - cond:     "new" or "used" when the title/description doesn't already say Used / Pre-owned.
+               Empty = product page says "Condition: ask us" (never guess).
    - condition: optional plain-words condition note for used items ("" = "see photos, ask us").
    - returnNote: optional extra returns note on the product page.
    - reviews:  optional REAL reviews you approved: [{name:"Ann", rating:5, text:"...", date:"Dec 2026"}].
@@ -960,6 +962,7 @@ const PRODUCTS = [
     category:"shop",
     sub:"Herbal Wellness",
     title:"DULU Herbal Tonic (500ml)",
+    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
     price:"$35.00",
     images:["images/dulu-herbal-tonic-500ml-1000.webp"],
     emoji:"🌿",
@@ -981,6 +984,7 @@ const PRODUCTS = [
     category:"shop",
     sub:"Herbal Wellness",
     title:"SURI Herbal Drink (500ml)",
+    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
     price:"$35.00",
     images:["images/suri-herbal-drink-500ml-1000.webp"],
     emoji:"🍇",
@@ -1002,6 +1006,7 @@ const PRODUCTS = [
     category:"shop",
     sub:"Herbal Wellness",
     title:"Max Active (10 sachets)",
+    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
     price:"$15.00",
     images:["images/max-active-10-sachets-1000.webp"],
     emoji:"☕",
@@ -1015,6 +1020,7 @@ const PRODUCTS = [
     category:"shop",
     sub:"Herbal Wellness",
     title:"Maxactive Plus (125ml)",
+    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
     price:"$15.00",
     images:["images/maxactive-plus-125ml-1000.webp"],
     emoji:"🌱",
@@ -1028,6 +1034,7 @@ const PRODUCTS = [
     category:"shop",
     sub:"Soap & Oral Care",
     title:"Maxsuri Premium Herbal Soap (Single)",
+    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
     price:"$4.00",
     images:["images/maxsuri-premium-herbal-soap-single-1000.webp"],
     emoji:"🧼",
@@ -1040,6 +1047,7 @@ const PRODUCTS = [
     category:"shop",
     sub:"Soap & Oral Care",
     title:"Maxsuri Premium Herbal Soap — 8-in-1 Pack",
+    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
     price:"$25.00",
     images:["images/maxsuri-premium-herbal-soap-8-in-1-pack-1000.webp"],
     emoji:"🧼",
@@ -1052,6 +1060,7 @@ const PRODUCTS = [
     category:"shop",
     sub:"Soap & Oral Care",
     title:"Maxsuri Charcoal Toothpaste (150g)",
+    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
     price:"$8.00",
     images:["images/maxsuri-charcoal-toothpaste-150g-1000.webp"],
     emoji:"🦷",
@@ -1064,6 +1073,7 @@ const PRODUCTS = [
     category:"shop",
     sub:"Herbal Wellness",
     title:"Maxsuri 6-in-1 Coffee (10 sachets)",
+    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
     price:"$15.00",
     images:["images/maxsuri-6-in-1-coffee-10-sachets-1000.webp"],
     emoji:"☕",
@@ -1077,6 +1087,7 @@ const PRODUCTS = [
     category:"shop",
     sub:"Kids' Clothing",
     title:"Kids' Pajama Set — Blue (Top & Bottom)",
+    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
     price:"$8.00",
     images:["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNlYWYzZmIiLz4KPCEtLSBUT1AgLS0+CjxyZWN0IHg9IjU4IiB5PSI5MiIgd2lkdGg9IjM0IiBoZWlnaHQ9IjUyIiByeD0iOSIgZmlsbD0iIzViOWJkNSIvPgo8cmVjdCB4PSIxNzgiIHk9IjkyIiB3aWR0aD0iMzQiIGhlaWdodD0iNTIiIHJ4PSI5IiBmaWxsPSIjNWI5YmQ1Ii8+CjxwYXRoIGQ9Ik05MiA5NiBxNDMgLTI2IDg2IDAgbC02IDEwOCBxLTM3IDEyIC03NCAwIHoiIGZpbGw9IiM1YjliZDUiLz4KPHBhdGggZD0iTTEyMCA5MCBxMTUgMTQgMzAgMCBsLTQgMTQgcS0xMSA3IC0yMiAwIHoiIGZpbGw9IiNlYWYzZmIiLz4KPHJlY3QgeD0iNTgiIHk9IjEzOCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjM2Y3Y2I4Ii8+CjxyZWN0IHg9IjE3OCIgeT0iMTM4IiB3aWR0aD0iMzQiIGhlaWdodD0iOSIgcng9IjQiIGZpbGw9IiMzZjdjYjgiLz4KPHJlY3QgeD0iOTYiIHk9IjE5NiIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjM2Y3Y2I4Ii8+CjwhLS0gQk9UVE9NUyAtLT4KPHBhdGggZD0iTTIzMiA5NiBoOTYgdjIyIHEwIDYgLTYgNiBoLTg0IHEtNiAwIC02IC02IHoiIGZpbGw9IiM1YjliZDUiLz4KPHBhdGggZD0iTTIzMiAxMjIgaDQ0IGwtNCA4NiBxLTE4IDggLTM0IDAgeiIgZmlsbD0iIzViOWJkNSIvPgo8cGF0aCBkPSJNMjg0IDEyMiBoNDQgbC02IDg2IHEtMTYgOCAtMzQgMCB6IiBmaWxsPSIjNWI5YmQ1Ii8+CjxyZWN0IHg9IjIzNiIgeT0iMTk4IiB3aWR0aD0iMzQiIGhlaWdodD0iOSIgcng9IjQiIGZpbGw9IiMzZjdjYjgiLz4KPHJlY3QgeD0iMjkwIiB5PSIxOTgiIHdpZHRoPSIzNCIgaGVpZ2h0PSI5IiByeD0iNCIgZmlsbD0iIzNmN2NiOCIvPgo8cGF0aCBkPSJNOTUgMTA0IGwxLjggNC4yIDQuNi40IC0zLjUgMyAxLjEgNC41IC00LTIuNCAtNCAyLjQgMS4xLTQuNSAtMy41LTMgNC42LS40eiIgZmlsbD0iI2Q2ZTdmOCIvPjxwYXRoIGQ9Ik0xMzUgMTI5IGwxLjggNC4yIDQuNi40IC0zLjUgMyAxLjEgNC41IC00LTIuNCAtNCAyLjQgMS4xLTQuNSAtMy41LTMgNC42LS40eiIgZmlsbD0iI2Q2ZTdmOCIvPjxwYXRoIGQ9Ik0xMTAgMTU5IGwxLjggNC4yIDQuNi40IC0zLjUgMyAxLjEgNC41IC00LTIuNCAtNCAyLjQgMS4xLTQuNSAtMy41LTMgNC42LS40eiIgZmlsbD0iI2Q2ZTdmOCIvPjxwYXRoIGQ9Ik0xNTAgOTQgbDEuOCA0LjIgNC42LjQgLTMuNSAzIDEuMSA0LjUgLTQtMi40IC00IDIuNCAxLjEtNC41IC0zLjUtMyA0LjYtLjR6IiBmaWxsPSIjZDZlN2Y4Ii8+PHBhdGggZD0iTTEyMCAxODQgbDEuOCA0LjIgNC42LjQgLTMuNSAzIDEuMSA0LjUgLTQtMi40IC00IDIuNCAxLjEtNC41IC0zLjUtMyA0LjYtLjR6IiBmaWxsPSIjZDZlN2Y4Ii8+PHBhdGggZD0iTTI1NSAxMzQgbDEuOCA0LjIgNC42LjQgLTMuNSAzIDEuMSA0LjUgLTQtMi40IC00IDIuNCAxLjEtNC41IC0zLjUtMyA0LjYtLjR6IiBmaWxsPSIjZDZlN2Y4Ii8+PHBhdGggZD0iTTMwMCAxMTQgbDEuOCA0LjIgNC42LjQgLTMuNSAzIDEuMSA0LjUgLTQtMi40IC00IDIuNCAxLjEtNC41IC0zLjUtMyA0LjYtLjR6IiBmaWxsPSIjZDZlN2Y4Ii8+PHBhdGggZD0iTTI3NSAxNjQgbDEuOCA0LjIgNC42LjQgLTMuNSAzIDEuMSA0LjUgLTQtMi40IC00IDIuNCAxLjEtNC41IC0zLjUtMyA0LjYtLjR6IiBmaWxsPSIjZDZlN2Y4Ii8+PHBhdGggZD0iTTMxMCAxNTQgbDEuOCA0LjIgNC42LjQgLTMuNSAzIDEuMSA0LjUgLTQtMi40IC00IDIuNCAxLjEtNC41IC0zLjUtMyA0LjYtLjR6IiBmaWxsPSIjZDZlN2Y4Ii8+PHBhdGggZD0iTTI4NSAxODkgbDEuOCA0LjIgNC42LjQgLTMuNSAzIDEuMSA0LjUgLTQtMi40IC00IDIuNCAxLjEtNC41IC0zLjUtMyA0LjYtLjR6IiBmaWxsPSIjZDZlN2Y4Ii8+Cjx0ZXh0IHg9IjIwMCIgeT0iMjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjM2Y3Y2I4Ij5CbHVlIFBhamFtYSBTZXQ8L3RleHQ+Cjx0ZXh0IHg9IjIwMCIgeT0iMjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM5YTlhOWEiPnNhbXBsZSBpbWFnZSDigJQgcmVwbGFjZSB3aXRoIHlvdXIgb3duIHBob3RvPC90ZXh0Pgo8L3N2Zz4="],
     emoji:"👕",
@@ -1089,6 +1100,7 @@ const PRODUCTS = [
     category:"shop",
     sub:"Kids' Clothing",
     title:"Kids' Pajama Set — Pink (Top & Bottom)",
+    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
     price:"$8.00",
     images:["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNmZGVlZjQiLz4KPCEtLSBUT1AgLS0+CjxyZWN0IHg9IjU4IiB5PSI5MiIgd2lkdGg9IjM0IiBoZWlnaHQ9IjUyIiByeD0iOSIgZmlsbD0iI2U4N2ZhOCIvPgo8cmVjdCB4PSIxNzgiIHk9IjkyIiB3aWR0aD0iMzQiIGhlaWdodD0iNTIiIHJ4PSI5IiBmaWxsPSIjZTg3ZmE4Ii8+CjxwYXRoIGQ9Ik05MiA5NiBxNDMgLTI2IDg2IDAgbC02IDEwOCBxLTM3IDEyIC03NCAwIHoiIGZpbGw9IiNlODdmYTgiLz4KPHBhdGggZD0iTTEyMCA5MCBxMTUgMTQgMzAgMCBsLTQgMTQgcS0xMSA3IC0yMiAwIHoiIGZpbGw9IiNmZGVlZjQiLz4KPHJlY3QgeD0iNTgiIHk9IjEzOCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjY2Y1ZDhjIi8+CjxyZWN0IHg9IjE3OCIgeT0iMTM4IiB3aWR0aD0iMzQiIGhlaWdodD0iOSIgcng9IjQiIGZpbGw9IiNjZjVkOGMiLz4KPHJlY3QgeD0iOTYiIHk9IjE5NiIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjY2Y1ZDhjIi8+CjwhLS0gQk9UVE9NUyAtLT4KPHBhdGggZD0iTTIzMiA5NiBoOTYgdjIyIHEwIDYgLTYgNiBoLTg0IHEtNiAwIC02IC02IHoiIGZpbGw9IiNlODdmYTgiLz4KPHBhdGggZD0iTTIzMiAxMjIgaDQ0IGwtNCA4NiBxLTE4IDggLTM0IDAgeiIgZmlsbD0iI2U4N2ZhOCIvPgo8cGF0aCBkPSJNMjg0IDEyMiBoNDQgbC02IDg2IHEtMTYgOCAtMzQgMCB6IiBmaWxsPSIjZTg3ZmE4Ii8+CjxyZWN0IHg9IjIzNiIgeT0iMTk4IiB3aWR0aD0iMzQiIGhlaWdodD0iOSIgcng9IjQiIGZpbGw9IiNjZjVkOGMiLz4KPHJlY3QgeD0iMjkwIiB5PSIxOTgiIHdpZHRoPSIzNCIgaGVpZ2h0PSI5IiByeD0iNCIgZmlsbD0iI2NmNWQ4YyIvPgo8cGF0aCBkPSJNOTUgMTA0IGwxLjggNC4yIDQuNi40IC0zLjUgMyAxLjEgNC41IC00LTIuNCAtNCAyLjQgMS4xLTQuNSAtMy41LTMgNC42LS40eiIgZmlsbD0iI2ZiZGNlOCIvPjxwYXRoIGQ9Ik0xMzUgMTI5IGwxLjggNC4yIDQuNi40IC0zLjUgMyAxLjEgNC41IC00LTIuNCAtNCAyLjQgMS4xLTQuNSAtMy41LTMgNC42LS40eiIgZmlsbD0iI2ZiZGNlOCIvPjxwYXRoIGQ9Ik0xMTAgMTU5IGwxLjggNC4yIDQuNi40IC0zLjUgMyAxLjEgNC41IC00LTIuNCAtNCAyLjQgMS4xLTQuNSAtMy41LTMgNC42LS40eiIgZmlsbD0iI2ZiZGNlOCIvPjxwYXRoIGQ9Ik0xNTAgOTQgbDEuOCA0LjIgNC42LjQgLTMuNSAzIDEuMSA0LjUgLTQtMi40IC00IDIuNCAxLjEtNC41IC0zLjUtMyA0LjYtLjR6IiBmaWxsPSIjZmJkY2U4Ii8+PHBhdGggZD0iTTEyMCAxODQgbDEuOCA0LjIgNC42LjQgLTMuNSAzIDEuMSA0LjUgLTQtMi40IC00IDIuNCAxLjEtNC41IC0zLjUtMyA0LjYtLjR6IiBmaWxsPSIjZmJkY2U4Ii8+PHBhdGggZD0iTTI1NSAxMzQgbDEuOCA0LjIgNC42LjQgLTMuNSAzIDEuMSA0LjUgLTQtMi40IC00IDIuNCAxLjEtNC41IC0zLjUtMyA0LjYtLjR6IiBmaWxsPSIjZmJkY2U4Ii8+PHBhdGggZD0iTTMwMCAxMTQgbDEuOCA0LjIgNC42LjQgLTMuNSAzIDEuMSA0LjUgLTQtMi40IC00IDIuNCAxLjEtNC41IC0zLjUtMyA0LjYtLjR6IiBmaWxsPSIjZmJkY2U4Ii8+PHBhdGggZD0iTTI3NSAxNjQgbDEuOCA0LjIgNC42LjQgLTMuNSAzIDEuMSA0LjUgLTQtMi40IC00IDIuNCAxLjEtNC41IC0zLjUtMyA0LjYtLjR6IiBmaWxsPSIjZmJkY2U4Ii8+PHBhdGggZD0iTTMxMCAxNTQgbDEuOCA0LjIgNC42LjQgLTMuNSAzIDEuMSA0LjUgLTQtMi40IC00IDIuNCAxLjEtNC41IC0zLjUtMyA0LjYtLjR6IiBmaWxsPSIjZmJkY2U4Ii8+PHBhdGggZD0iTTI4NSAxODkgbDEuOCA0LjIgNC42LjQgLTMuNSAzIDEuMSA0LjUgLTQtMi40IC00IDIuNCAxLjEtNC41IC0zLjUtMyA0LjYtLjR6IiBmaWxsPSIjZmJkY2U4Ii8+Cjx0ZXh0IHg9IjIwMCIgeT0iMjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjY2Y1ZDhjIj5QaW5rIFBhamFtYSBTZXQ8L3RleHQ+Cjx0ZXh0IHg9IjIwMCIgeT0iMjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM5YTlhOWEiPnNhbXBsZSBpbWFnZSDigJQgcmVwbGFjZSB3aXRoIHlvdXIgb3duIHBob3RvPC90ZXh0Pgo8L3N2Zz4="],
     emoji:"👚",
@@ -1101,6 +1113,7 @@ const PRODUCTS = [
     category:"shop",
     sub:"Beauty & Health",
     title:"Akiliwo Crystal Hair Removal",
+    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
     price:"$10.99",
     freeShipping:true,
     images:["images/crystal-hair-removal-pad-1000.webp","images/crystal-hair-removal-1000.webp"],   // photo 1 = frame from the demo video (the actual pad); packaging last
@@ -1118,6 +1131,7 @@ const PRODUCTS = [
     category:"shop",
     sub:"Beauty & Health",
     title:"Y38 Wireless Ear Cleaner with Camera",
+    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
     price:"$12.99",
     freeShipping:true,
     images:["images/y38-ear-cleaner-front-1000.webp", "images/y38-ear-cleaner-side-1000.webp", "images/y38-ear-cleaner-back-1000.webp"],
@@ -1233,6 +1247,7 @@ const PRODUCTS = [
     sub:"Akiliwo Books",
     featured:true,
     title:"Last Bus to Where",
+    cond:"",   // OWNER TO CONFIRM: "new" or "used". Empty = the page says "Condition: ask us". Never guess.
     kicker:"📖 New Japa thriller · Featured book",
     author:"Jibril Ahmed",
     price:"$19.99",
@@ -1495,7 +1510,7 @@ const PRODUCTS = [
     images:["images/oreilly-killing-lincoln-1000.webp"],
     emoji:"📚",
     desc:"The shocking assassination that changed America forever. In gripping, thriller-like detail, Bill O'Reilly and Martin Dugard recount the final days of the Civil War and the conspiracy that led John Wilkes Booth to Ford's Theatre. The #1 New York Times bestseller that launched the Killing series.",
-    benefits:["Hardcover with dust jacket", "#1 New York Times bestseller", "First book in the bestselling Killing series", "Fast-paced narrative history of Lincoln's assassination", "Pre-owned: an old retail price sticker is on the cover (see photo)"],
+    benefits:["Hardcover with dust jacket", "#1 New York Times bestseller", "First book in the bestselling Killing series", "Fast-paced narrative history of Lincoln's assassination", "Pre-owned: an old retail price sticker ($15.49) is on the cover (see photo). That is not our price; our price is $8.00."],
     link:"",
     badge:""
   },
@@ -1557,7 +1572,7 @@ const PRODUCTS = [
     images:["images/dvd-stir-of-echoes-1000.webp"],
     emoji:"📀",
     desc:"After being hypnotized at a neighborhood party, an ordinary working man (Kevin Bacon) starts having terrifying visions of a girl he's never met, and the ghostly clues lead him to a dark secret hidden in his own neighborhood. A gripping supernatural thriller.",
-    benefits:["DVD", "Starring Kevin Bacon (1999)", "Supernatural suspense and mystery", "Rated R", "Pre-owned: former rental with a Blockbuster label on the cover (see photo)"],
+    benefits:["DVD", "Starring Kevin Bacon (1999)", "Supernatural suspense and mystery", "Rated R", "Pre-owned: former rental with a Blockbuster label on the cover (see photo). The \"99¢ Favorites\" logo is printed on the original cover art; it is not our price. Our price is $10.00."],
     link:"",
     badge:""
   },
@@ -1569,7 +1584,7 @@ const PRODUCTS = [
     images:["images/dvd-mr-and-mrs-smith-1000.webp"],
     emoji:"📀",
     desc:"\"Smart and sexy.\" (New York Daily News). Brad Pitt and Angelina Jolie star as a bored suburban couple who are secretly rival assassins, until each is hired to take out the other. A stylish, explosive action-comedy full of chemistry, humor and over-the-top shootouts.",
-    benefits:["DVD, widescreen edition", "Starring Brad Pitt and Angelina Jolie (2005)", "Includes action-packed deleted scenes and more", "Action, comedy and romance in one", "Pre-owned: an old store price sticker is on the cover (see photo)"],
+    benefits:["DVD, widescreen edition", "Starring Brad Pitt and Angelina Jolie (2005)", "Includes action-packed deleted scenes and more", "Action, comedy and romance in one", "Pre-owned: an old store price sticker is on the cover (see photo). That old sticker price is not our price; our price is $7.99."],
     link:"",
     badge:""
   },
@@ -1581,7 +1596,7 @@ const PRODUCTS = [
     images:["images/dvd-sweet-home-alabama-1000.webp","images/dvd-sweet-home-alabama-back-1000.webp"],
     emoji:"📀",
     desc:"Reese Witherspoon stars as Melanie Carmichael, a rising New York fashion designer who is suddenly engaged to the city's most eligible bachelor. There's just one problem: the husband she married back home in Alabama won't sign the divorce papers. A warm, funny romantic comedy co-starring Josh Lucas, Patrick Dempsey and Candice Bergen.",
-    benefits:["DVD, widescreen edition (2.35:1), rated PG-13, about 109 minutes", "Starring Reese Witherspoon, Josh Lucas and Patrick Dempsey", "Extras: 8 deleted scenes, alternate ending, director's commentary and a music video", "English with a French language track", "Pre-owned: store price sticker on the front and wear along the top edge of the cover (see photos)"],
+    benefits:["DVD, widescreen edition (2.35:1), rated PG-13, about 109 minutes", "Starring Reese Witherspoon, Josh Lucas and Patrick Dempsey", "Extras: 8 deleted scenes, alternate ending, director's commentary and a music video", "English with a French language track", "Pre-owned: store price sticker on the front and wear along the top edge of the cover (see photos). That old sticker price is not our price; our price is $5.00."],
     link:"",
     badge:""
   },
@@ -2069,7 +2084,7 @@ loadAds();
   const items = PRODUCTS.map((p,i)=>{
     const m = String(p.price||'').replace(/,/g,'').match(/\d+(\.\d+)?/);
     const prod = {"@type":"Product", name:p.title, description:p.desc||p.tagline||'', category:p.sub||p.category};
-    if(p.images && p.images[0]) prod.image = abs(p.images[0]);
+    if(p.images && p.images[0]) prod.image = abs(p.boxPhotosOnly ? 'images/photo-coming-soon-1000.webp' : p.images[0]);   // same first picture as the gallery
     if(m){
       const offer = {"@type":"Offer", price:m[0], priceCurrency:"USD", url:'https://www.akiliwomarketplace.com/'+pageOf(p),
         availability:/sold/i.test(p.badge||'') ? "https://schema.org/SoldOut" : "https://schema.org/InStock"};

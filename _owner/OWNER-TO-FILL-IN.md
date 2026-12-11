@@ -42,3 +42,15 @@ When a real photo is first in `images`, delete that product's `boxPhotosOnly:tru
 - Buyers send reviews by email (product page → "Write a review"). To publish one you approve, add it to the product:
   `reviews:[{name:"Ann", rating:5, text:"Arrived fast, great condition.", date:"Dec 2026"}]`
   The "What buyers say" section on the homepage appears by itself once a real review exists.
+
+## Condition still to confirm (added 11 Dec 2026)
+These listings never say New or Used, so their pages say "Condition: ask us" and they are left out of the
+Facebook catalog (Meta requires a condition). In `index.html` set `cond:"new"` (or `cond:"used"`) on each:
+DULU, SURI, Max Active, Maxactive Plus, Maxsuri 6-in-1 Coffee, Maxsuri soap (single), Maxsuri soap 8-pack,
+Maxsuri charcoal toothpaste, Kids' pajama set blue, Kids' pajama set pink, Crystal hair removal, Y38 ear cleaner,
+Last Bus to Where.
+
+## Old price stickers on item photos (not edited)
+Mr. & Mrs. Smith DVD, Sweet Home Alabama DVD, Killing Lincoln ($15.49 sticker) and Stir of Echoes ("99¢ Favorites"
+printed on the cover art) show old prices that are physically on the items. The photos were left as they are (the buyer
+receives the item with the sticker); each description now says the old price is not our price.
