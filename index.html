@@ -110,8 +110,17 @@ header{
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(12,68,52,.07);color:var(--green);font-weight:700;font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;padding:7px 14px;border-radius:50px;margin-bottom:22px}
 .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(199,146,50,.2)}
 .hero h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.5rem,5.4vw,4.1rem);line-height:1.02;letter-spacing:-.015em;color:var(--green);margin-bottom:18px}
-.hero h1 em{font-style:italic;color:var(--gold)}
-.hero p.lead{font-size:1.13rem;color:var(--muted);max-width:520px;margin-bottom:30px}
+.hero h1 em{font-style:italic;color:#8f6315}   /* darker gold: readable on the cream background */
+.hero p.lead{font-size:1.2rem;color:var(--ink);font-weight:600;max-width:540px;margin-bottom:26px}
+.hero .xmas{background:#fff3df;border:1px solid var(--gold-soft);border-radius:12px;padding:10px 14px;font-size:.95rem;color:var(--ink);margin:0 0 22px;max-width:560px}
+.hero-shots{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:430px}
+.hero-shots a{position:relative;display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.hero-shots a:first-child{grid-row:1/3}
+.hero-shots img{width:100%;height:100%;object-fit:contain;padding:8px}
+.hero-shots .duo{display:flex;height:100%;align-items:center;justify-content:center;gap:4px;padding:10px}
+.hero-shots .duo img{width:48%;height:100%;padding:0}
+.hero-shots .cap{position:absolute;left:8px;bottom:8px;right:8px;background:rgba(12,68,52,.92);color:#fff;font-weight:700;font-size:.78rem;padding:5px 9px;border-radius:9px;line-height:1.25}
+.nav-tools{display:flex;align-items:center;gap:10px}
 .cta-row{display:flex;flex-wrap:wrap;gap:13px}
 
 /* BOLD BUTTONS (the 3 requested) */
@@ -182,6 +191,15 @@ section.block{padding:70px 0}
 .buy:hover{transform:scale(1.03)}
 .buy-card{background:var(--gold);color:var(--green)}
 .buy-card:hover{background:var(--green);color:var(--cream)}
+.buy-add{background:var(--green);color:var(--cream);border:0;cursor:pointer;font-family:inherit}
+.buy-add.added{background:#1f7a4f}
+.prod .foot{flex-wrap:wrap}
+.stock-note{font-size:.8rem;font-weight:700;color:var(--green)}
+.stock-note.out{color:var(--red)}
+.ship-note{font-size:.8rem;font-weight:700;color:var(--ink);margin:-8px 0 12px}
+.ph-coming{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:14px;background:linear-gradient(135deg,#fbf7ee,#efe5cc);color:var(--ink)}
+.ph-coming.gal-img{opacity:0}.ph-coming.gal-img.active{opacity:1}
+.ph-coming span{font-size:2.4rem}.ph-coming b{font-family:'Fraunces';color:var(--green);font-size:1.05rem}.ph-coming small{font-size:.78rem;color:#4a463c;font-weight:600}
 .buy-wa{background:#25D366;color:#fff}
 .buy-wa:hover{background:#1ebe5a;color:#fff}
 .buy.disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
@@ -428,8 +446,19 @@ footer ul a:hover{color:var(--gold-soft)}
   .menu-btn{display:block}
 }
 @media(max-width:880px){
-  .hero-grid{grid-template-columns:1fr}
-  .hero-art{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:14px}
+  .hero{padding:26px 0 36px}
+  /* phones: the product photos come right after the headline, inside the first screen */
+  .hero-grid>div:first-child{display:contents}
+  .hero .eyebrow{order:0;justify-self:start;margin-bottom:0}
+  .hero h1{order:1;margin-bottom:0;font-size:clamp(2rem,8.5vw,2.6rem)}
+  .hero p.lead{order:2;margin-bottom:0;font-size:1.08rem}
+  .hero-shots{order:3;height:210px;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:1fr}
+  .hero-shots a:first-child{grid-row:auto}
+  .hero-shots .cap{font-size:.68rem;padding:3px 6px}
+  .hero .cta-row{order:4}
+  .hero .xmas{order:5;margin:0}
+  .hero .trust{order:6;margin-top:10px}
   .connect-grid{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr 1fr}
@@ -440,6 +469,7 @@ footer ul a:hover{color:var(--gold-soft)}
   .cta-row .btn{width:100%;justify-content:center}
 }
 </style>
+<link rel="stylesheet" href="assets/cart.css">
 <!-- ad tracking (Meta Pixel + Google tag): IDs in assets/shop-config.js -->
 <script src="assets/shop-config.js"></script>
 <script src="assets/pixel.js"></script>
@@ -451,19 +481,18 @@ footer ul a:hover{color:var(--gold-soft)}
   <div class="wrap nav">
     <a href="#top" class="brand">
       <span class="mark">A</span>
-      <span>Akiliwo Marketplace<small>Shop • Books • Digital</small></span>
+      <span>Akiliwo Marketplace<small>Wellness • Books • Christmas</small></span>
     </a>
     <nav class="navlinks" id="navlinks">
+      <a href="shop.html">🛍️ Shop all</a>
       <a href="#browse">🔎 Categories</a>
       <a href="#books">📚 Books &amp; Media</a>
       <a href="#shop">🛒 Shop</a>
-      <a href="#digital">💻 Digital</a>
       <a href="#connect">❤️ Akiliwo Connect</a>
-      <a href="#blog">📰 Blog</a>
       <a href="#returns">↩️ Returns</a>
       <a href="#contact">📞 Contact</a>
     </nav>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <div class="nav-tools"><span data-cart-slot></span><button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button></div>
   </div>
 </header>
 
@@ -472,41 +501,30 @@ footer ul a:hover{color:var(--gold-soft)}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow anim d1"><span class="dot"></span> Shop • Books • Digital Products</span>
+      <span class="eyebrow anim d1"><span class="dot"></span> Shipped from Denver, Colorado</span>
       <h1 class="anim d2">Quality goods,<br><em>one trusted<br>marketplace.</em></h1>
-      <p class="lead anim d3">Akiliwo Marketplace brings you carefully selected products, books, and digital downloads — secure checkout, fast shipping, one trusted name.</p>
+      <p class="lead anim d3">Herbal wellness drinks, books, vinyl, and Christmas decor — shipped from Denver, Colorado.</p>
+      <p class="xmas" id="xmas-note" data-xmas-note="always" hidden></p>
       <div class="cta-row anim d4">
-        <a href="#shop" class="btn btn-gold">🛒 Shop the Market</a>
-        <a href="#books" class="btn btn-green">📚 Akiliwo Books</a>
-        <a href="#blog" class="btn btn-outline">📰 Read the Blog</a>
+        <a href="shop.html" class="btn btn-gold">🛒 Shop Now</a>
+        <a href="#shop" class="btn btn-green">🌿 Herbal drinks &amp; Christmas</a>
+        <a href="#books" class="btn btn-outline">📚 Books &amp; music</a>
       </div>
       <div class="trust anim d5">
         <div><span>🔒</span> Secure checkout</div>
-        <div><span>🚚</span> <a href="shipping.html" style="text-decoration:underline">Free shipping on $50+</a></div>
+        <div><span>🚚</span> <a href="shipping.html" style="text-decoration:underline">$5.99 shipping · FREE on orders $50+ · 5–8 business days</a></div>
         <div><span>↩️</span> <a href="#returns" style="text-decoration:underline">30-day returns</a></div>
         <div><span>🛍️</span> <a href="https://www.ebay.com/sch/i.html?_ssn=jib1504" target="_blank" rel="noopener" style="text-decoration:underline">Also on eBay (jib1504)</a></div>
       </div>
     </div>
-    <div class="hero-art anim d3">
-      <div class="card-float cf1">
-        <div class="ph">🛍️</div>
-        <div class="meta"><b>New arrivals weekly</b><span>Fresh stock added all the time</span></div>
-      </div>
-      <div class="card-float cf2">
-        <div class="ic">⚡</div>
-        <div><b>Buy in one tap</b><small>Secure payments</small></div>
-      </div>
+    <div class="hero-shots anim d3" aria-label="Some of our products">
+      <a href="p/dulu-herbal-tonic-500ml.html"><div class="duo"><img src="images/dulu-herbal-tonic-500ml-500.webp" alt="DULU Herbal Tonic bottle" width="185" height="500"><img src="images/suri-herbal-drink-500ml-500.webp" alt="SURI Herbal Drink bottle" width="184" height="500"></div><span class="cap">DULU &amp; SURI herbal drinks · $35</span></a>
+      <a href="p/vintage-christmas-musical-carousel-merry-go-round-used.html"><img src="images/vintage-christmas-musical-carousel-500.webp" alt="Vintage Christmas musical carousel" loading="eager"><span class="cap">Christmas decor</span></a>
+      <a href="p/jim-reeves-pure-gold-volume-one-vinyl-lp-record-used.html"><img src="images/lp-jim-reeves-pure-gold-v1-500.webp" alt="Jim Reeves Pure Gold vinyl record"><span class="cap">Books, vinyl, CDs &amp; DVDs</span></a>
     </div>
   </div>
 </section>
 
-<!-- ============ SPONSORED PRODUCTS (controlled by ads.json) ============ -->
-<section class="sp-block" id="sponsored" aria-label="Sponsored products" hidden>
-  <div class="wrap">
-    <h2 id="sp-title">Sponsored products</h2>
-    <div class="sp-row" id="sp-row"></div>
-  </div>
-</section>
 
 <!-- ============ BROWSE BY CATEGORY + SEARCH ============ -->
 <section class="block browse" id="browse" aria-label="Browse by category">
@@ -523,6 +541,42 @@ footer ul a:hover{color:var(--gold-soft)}
     </div>
     <p class="search-status" id="q-status" aria-live="polite"></p>
     <div class="cat-tiles" id="cat-tiles"></div>
+  </div>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section class="block" id="shop">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">🛒 The Marketplace</div>
+      <h2>Shop the marketplace</h2>
+      <p>Hand-picked products, ready to ship. New items added regularly — check back often.</p>
+    </div>
+    <div class="chips" id="chips-shop" role="group" aria-label="Filter by category"></div>
+    <div class="grid" id="grid-shop"></div>
+    <p class="help-line">❓ Have a question about a product? Call or text <a href="tel:+17207994089">+1 720 799 4089</a> or email <a href="mailto:info@akiliwomarketplace.com?subject=Product%20question">info@akiliwomarketplace.com</a></p>
+  </div>
+</section>
+
+<!-- ============ BOOKS ============ -->
+<section class="block alt" id="books">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">📚 Akiliwo Books</div>
+      <h2>Books, music &amp; movies</h2>
+      <p>Books from the Akiliwo family plus pre-owned books, kids' books, vinyl records, music CDs and DVDs. Order with secure checkout.</p>
+    </div>
+    <div class="chips" id="chips-books" role="group" aria-label="Filter by category"></div>
+    <div class="grid" id="grid-books"></div>
+    <p class="help-line">❓ Have a question about a product? Call or text <a href="tel:+17207994089">+1 720 799 4089</a> or email <a href="mailto:info@akiliwomarketplace.com?subject=Product%20question">info@akiliwomarketplace.com</a></p>
+  </div>
+</section>
+
+<!-- ============ SPONSORED PRODUCTS (controlled by ads.json; shown AFTER the shop's own products) ============ -->
+<section class="sp-block" id="sponsored" aria-label="Sponsored products" hidden>
+  <div class="wrap">
+    <h2 id="sp-title">Sponsored products</h2>
+    <div class="sp-row" id="sp-row"></div>
   </div>
 </section>
 
@@ -557,36 +611,8 @@ footer ul a:hover{color:var(--gold-soft)}
   </div>
 </section>
 
-<!-- ============ SHOP ============ -->
-<section class="block" id="shop">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-tag">🛒 The Marketplace</div>
-      <h2>Shop the marketplace</h2>
-      <p>Hand-picked products, ready to ship. New items added regularly — check back often.</p>
-    </div>
-    <div class="chips" id="chips-shop" role="group" aria-label="Filter by category"></div>
-    <div class="grid" id="grid-shop"></div>
-    <p class="help-line">❓ Have a question about a product? Call or text <a href="tel:+17207994089">+1 720 799 4089</a> or email <a href="mailto:info@akiliwomarketplace.com?subject=Product%20question">info@akiliwomarketplace.com</a></p>
-  </div>
-</section>
-
-<!-- ============ BOOKS ============ -->
-<section class="block alt" id="books">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-tag">📚 Akiliwo Books</div>
-      <h2>Books, music &amp; movies</h2>
-      <p>Books from the Akiliwo family plus pre-owned books, kids' books, vinyl records, music CDs and DVDs. Order with secure checkout.</p>
-    </div>
-    <div class="chips" id="chips-books" role="group" aria-label="Filter by category"></div>
-    <div class="grid" id="grid-books"></div>
-    <p class="help-line">❓ Have a question about a product? Call or text <a href="tel:+17207994089">+1 720 799 4089</a> or email <a href="mailto:info@akiliwomarketplace.com?subject=Product%20question">info@akiliwomarketplace.com</a></p>
-  </div>
-</section>
-
 <!-- ============ DIGITAL ============ -->
-<section class="block" id="digital">
+<section class="block" id="digital" hidden>   <!-- shown automatically when a product has category:"digital" -->
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-tag">💻 Digital Products</div>
@@ -616,7 +642,7 @@ footer ul a:hover{color:var(--gold-soft)}
 </section>
 
 <!-- ============ BLOG ============ -->
-<section class="block" id="blog">
+<section class="block" id="blog" hidden>   <!-- HIDDEN: the posts were placeholders with no articles. Add real posts to POSTS and remove "hidden". -->
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-tag">📰 The Blog</div>
@@ -628,6 +654,13 @@ footer ul a:hover{color:var(--gold-soft)}
 </section>
 
 <!-- ============ WHY SHOP WITH US (trust) ============ -->
+<section class="block" id="buyers-say" aria-label="What buyers say" hidden>   <!-- filled from real product reviews only -->
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-tag">⭐ Reviews</div><h2>What buyers say</h2></div>
+    <div class="policy" id="buyers-say-list"></div>
+  </div>
+</section>
+
 <section class="block alt" id="trust" aria-label="Why shop with Akiliwo Marketplace">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -649,7 +682,7 @@ footer ul a:hover{color:var(--gold-soft)}
       <div class="policy-card">
         <div class="ic">🚚</div>
         <h3>Clear shipping</h3>
-        <p><b>$5.99</b> standard shipping, <b>FREE on orders $50+</b>. Delivery in about 5–8 business days. You see the full total before you pay. <a href="shipping.html">Shipping &amp; FAQ</a></p>
+        <p><b>$5.99</b> standard shipping · <b>FREE on orders $50+</b> · 5–8 business days. Ships from Denver, Colorado. You see the full total before you pay. <a href="shipping.html">Shipping &amp; FAQ</a></p>
       </div>
       <div class="policy-card">
         <div class="ic">📸</div>
@@ -765,7 +798,7 @@ footer ul a:hover{color:var(--gold-soft)}
 <section class="block directory" id="all-products" aria-label="All products">
   <div class="wrap">
     <details>
-      <summary>📋 All products A–Z by category (61 items)</summary>
+      <summary>📋 All products A–Z by category (60 items)</summary>
       <div class="dir-grid">
         <div><h3>Herbal Wellness</h3><ul><li><a href="p/dulu-herbal-tonic-500ml.html">DULU Herbal Tonic (500ml)</a> <span>$35.00</span></li><li><a href="p/suri-herbal-drink-500ml.html">SURI Herbal Drink (500ml)</a> <span>$35.00</span></li><li><a href="p/max-active-10-sachets.html">Max Active (10 sachets)</a> <span>$15.00</span></li><li><a href="p/maxactive-plus-125ml.html">Maxactive Plus (125ml)</a> <span>$15.00</span></li><li><a href="p/maxsuri-6-in-1-coffee-10-sachets.html">Maxsuri 6-in-1 Coffee (10 sachets)</a> <span>$15.00</span></li></ul></div>
         <div><h3>Soap &amp; Oral Care</h3><ul><li><a href="p/maxsuri-premium-herbal-soap-single.html">Maxsuri Premium Herbal Soap (Single)</a> <span>$4.00</span></li><li><a href="p/maxsuri-premium-herbal-soap-8-in-1-pack.html">Maxsuri Premium Herbal Soap — 8-in-1 Pack</a> <span>$25.00</span></li><li><a href="p/maxsuri-charcoal-toothpaste-150g.html">Maxsuri Charcoal Toothpaste (150g)</a> <span>$8.00</span></li></ul></div>
@@ -779,7 +812,6 @@ footer ul a:hover{color:var(--gold-soft)}
         <div><h3>Kids&#39; Books</h3><ul><li><a href="p/the-house-in-the-night-susan-marie-swanson-board-book-caldecott-medal.html">The House in the Night - Susan Marie Swanson - Board Book - Caldecott Medal</a> <span>$6.00</span></li><li><a href="p/writing-fabulous-sentences-and-paragraphs-evan-moor-grades-4-6-used.html">Writing Fabulous Sentences &amp; Paragraphs - Evan-Moor - Grades 4-6 - Used</a> <span>$5.00</span></li><li><a href="p/baby-on-the-way-sears-childrens-library-hardcover-used.html">Baby on the Way - Sears Children&#39;s Library - Hardcover - Used</a> <span>$5.00</span></li><li><a href="p/dk-eyewitness-books-ancient-china-used.html">DK Eyewitness Books - Ancient China - Used</a> <span>$10.00</span></li><li><a href="p/pete-the-cat-plays-hide-and-seek-kimberly-and-james-dean-used.html">Pete the Cat Plays Hide-and-Seek - Kimberly &amp; James Dean - Used</a> <span>$10.00</span></li><li><a href="p/the-littlest-familys-big-day-emily-winfield-martin-board-book-used.html">The Littlest Family&#39;s Big Day - Emily Winfield Martin - Board Book - Used</a> <span>$5.00</span></li><li><a href="p/touch-and-feel-ocean-friends-baby-board-book-used.html">Touch &amp; Feel Ocean Friends - Baby Board Book - Used</a> <span>$7.00</span></li><li><a href="p/dr-seuss-oh-the-places-youll-go-hardcover-used.html">Dr. Seuss - Oh, the Places You&#39;ll Go! - Hardcover - Used</a> <span>$10.00</span></li><li><a href="p/jeanne-duprau-the-city-of-ember-deluxe-edition-paperback-used.html">Jeanne DuPrau - The City of Ember - Deluxe Edition - Paperback - Used</a> <span>$5.00</span></li></ul></div>
         <div><h3>Nonfiction &amp; How-To</h3><ul><li><a href="p/amy-tan-the-opposite-of-fate-a-book-of-musings-hardcover.html">Amy Tan - The Opposite of Fate: A Book of Musings - Hardcover</a> <span>$6.00</span></li><li><a href="p/jamie-sams-dancing-the-dream-the-seven-sacred-paths-of-human-transformation-pape.html">Jamie Sams - Dancing the Dream: The Seven Sacred Paths of Human Transformation - Paperback</a> <span>$10.00</span></li><li><a href="p/diy-wrap-bracelets-keiko-sakamoto-paperback-used.html">DIY Wrap Bracelets - Keiko Sakamoto - Paperback - Used</a> <span>$7.00</span></li><li><a href="p/carl-n-degler-out-of-our-past-the-forces-that-shaped-modern-america-third-editio.html">Carl N. Degler - Out of Our Past: The Forces That Shaped Modern America - Third Edition - Paperback - Used</a> <span>$5.00</span></li><li><a href="p/bill-oreilly-and-martin-dugard-killing-lincoln-hardcover-used.html">Bill O&#39;Reilly &amp; Martin Dugard - Killing Lincoln - Hardcover - Used</a> <span>$8.00</span></li><li><a href="p/rachael-ray-30-minute-meals-paperback-cookbook-used.html">Rachael Ray - 30-Minute Meals - Paperback Cookbook - Used</a> <span>$9.00</span></li><li><a href="p/bill-oreilly-and-martin-dugard-killing-patton-hardcover-used.html">Bill O&#39;Reilly &amp; Martin Dugard - Killing Patton - Hardcover - Used</a> <span>$9.00</span></li><li><a href="p/getting-to-maybe-how-to-excel-on-law-school-exams-fischl-and-paul-paperback-used.html">Getting to Maybe: How to Excel on Law School Exams - Fischl &amp; Paul - Paperback - Used</a> <span>$15.00</span></li><li><a href="p/hannah-brown-god-bless-this-mess-hardcover-memoir-used.html">Hannah Brown - God Bless This Mess - Hardcover Memoir - Used</a> <span>$5.00</span></li><li><a href="p/a-framework-for-understanding-poverty-ruby-k-payne-ph-d-paperback-used.html">A Framework for Understanding Poverty - Ruby K. Payne, Ph.D. - Paperback - Used</a> <span>$10.00</span></li><li><a href="p/bill-oreilly-used-book-book-2-bestselling-history-series.html">Bill O&#39;Reilly - Used Book - Book #2 - Bestselling History Series</a> <span>$8.00</span></li></ul></div>
         <div><h3>Music CDs</h3><ul><li><a href="p/jubilee-and-josie-randb-vocal-groups-volume-two-cd-used.html">Jubilee &amp; Josie R&amp;B Vocal Groups Volume Two - CD - Used</a> <span>$6.00</span></li><li><a href="p/elvis-presley-2nd-to-none-cd-used.html">Elvis Presley - 2nd to None - CD - Used</a> <span>$5.00</span></li><li><a href="p/alicia-keys-songs-in-a-minor-cd-used.html">Alicia Keys - Songs in A Minor - CD - Used</a> <span>$5.00</span></li><li><a href="p/big-band-special-remembering-the-war-years-3-cd-set-used.html">Big Band Special - Remembering the War Years - 3-CD Set - Used</a> <span>$10.00</span></li></ul></div>
-        <div><h3>Bundles</h3><ul><li><a href="p/big-boxed-special-used-book-dvd-cd-bundle-lot-sale.html">Big Boxed Special - Used Book / DVD / CD Bundle Lot - Sale</a> <span>$10.00</span></li></ul></div>
         <div><h3>Movies &amp; TV</h3><ul><li><a href="p/stir-of-echoes-kevin-bacon-dvd-used.html">Stir of Echoes - Kevin Bacon - DVD - Used</a> <span>$10.00</span></li><li><a href="p/mr-and-mrs-smith-dvd-widescreen-used.html">Mr. &amp; Mrs. Smith - DVD - Widescreen - Used</a> <span>$7.99</span></li><li><a href="p/sweet-home-alabama-reese-witherspoon-dvd-widescreen-used.html">Sweet Home Alabama - Reese Witherspoon - DVD - Widescreen - Used</a> <span>$5.00</span></li><li><a href="p/true-blood-the-complete-first-season-dvd-box-set-used.html">True Blood - The Complete First Season - DVD Box Set - Used</a> <span>$5.00</span></li></ul></div>
       </div>
     </details>
@@ -800,7 +832,7 @@ footer ul a:hover{color:var(--gold-soft)}
     <div class="foot-grid">
       <div>
         <a href="#top" class="brand"><span class="mark">A</span><span>Akiliwo Marketplace</span></a>
-        <p>Quality products, books, and digital downloads under one trusted name — with secure checkout across the USA.</p>
+        <p>Herbal wellness drinks, books, vinyl, and Christmas decor — shipped from Denver, Colorado, with secure checkout across the USA.</p>
         <!-- 👉 Replace the # below with your real page links -->
         <div class="socials" style="margin-top:18px">
           <a href="https://www.facebook.com/profile.php?id=61590417464499" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
@@ -824,13 +856,12 @@ footer ul a:hover{color:var(--gold-soft)}
           <li><a href="#books">📚 Books &amp; Media</a></li>
           <li><a href="#browse">🔎 All categories</a></li>
           <li><a href="#all-products">📋 All products A–Z</a></li>
-          <li><a href="#digital">💻 Digital Products</a></li>
+          <li><a href="shop.html">🛍️ Shop all products</a></li>
         </ul>
       </div>
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="#blog">📰 Blog</a></li>
           <li><a href="#trust">🤝 Why shop with us</a></li>
           <li><a href="shipping.html">🚚 Shipping &amp; FAQ</a></li>
           <li><a href="#returns">↩️ Return policy</a></li>
@@ -889,6 +920,8 @@ footer ul a:hover{color:var(--gold-soft)}
   </div>
 </div>
 
+<script src="assets/cart.js"></script>
+<script src="assets/product.js"></script>
 <script>
 /* ============================================================
    ⬇️⬇️⬇️  YOUR PRODUCTS LIVE HERE  ⬇️⬇️⬇️
@@ -906,6 +939,16 @@ footer ul a:hover{color:var(--gold-soft)}
    - freeShipping: optional true = this item ships FREE (checkout charges no shipping when
                every item in the cart has it).
    - disclaimer: optional small print under the benefits (e.g. the FDA line for herbal drinks/supplements).
+   - stock:    optional number left (e.g. 2). Shows "Only 2 left in stock"; the cart won't allow more.
+   - hidden:   optional true = not shown anywhere and can't be bought (e.g. waiting for photos). Keeps the data.
+   - boxPhotosOnly: optional true = the photos show only the box/packaging: a "Photo coming soon — ask us
+               for photos" tile is shown first. Remove it once a real photo of the item is first in images.
+   - facts:    optional [["Ingredients", ""], ...] sections on the product page; "" = "ask us" (never guess).
+   - details:  optional [["Dimensions", ""], ...] rows on the product page; "" = "ask us" (never guess).
+   - condition: optional plain-words condition note for used items ("" = "see photos, ask us").
+   - returnNote: optional extra returns note on the product page.
+   - reviews:  optional REAL reviews you approved: [{name:"Ann", rating:5, text:"...", date:"Dec 2026"}].
+               Buyers send reviews by email from the product page; add only the ones you approve.
    - videos:   optional demo videos: [{src:"videos/name.mp4", poster:"images/name-poster.webp", shape:"v"|"h"|"p"}]
                (v = 9:16 vertical, h = 16:9 horizontal, p = 3:4 portrait; add order:1 to show a video first).
                Each video gets a card in "See it in action"; the first one plays from the product's "Watch video" button.
@@ -921,7 +964,15 @@ const PRODUCTS = [
     images:["images/dulu-herbal-tonic-500ml-1000.webp"],
     emoji:"🌿",
     desc:"Traditional herbal wellness drink made from roots, herbs and fruits. 500ml bottle.",
-    benefits:["Supports overall wellness and daily vitality","Helps support a healthy immune system","Provides natural antioxidant support","Helps promote relaxation and emotional well-being","Supports a healthy response to everyday stress","Helps maintain normal nervous system function","Supports reproductive health and wellness","Helps support normal respiratory function","Supports healthy digestion and digestive comfort","Promotes balance and general body wellness"],
+    benefits:["Supports overall wellness and daily vitality","Helps support a healthy immune system","Provides natural antioxidant support","Supports healthy digestion and digestive comfort"],
+    // Leave a value "" until you have the real facts from the bottle: the page then tells buyers to ask you. Never guess.
+    facts:[
+      ["Ingredients", ""],          // OWNER TO FILL IN — list every ingredient, in order, exactly as on the bottle label. Do not invent ingredients.
+      ["How to use", ""],           // OWNER TO FILL IN — dosage, how often, with food or without, shake before use, etc. Do not invent dosage.
+      ["Shelf life and storage", ""], // OWNER TO FILL IN — shelf life, expiry / best-before date, and how to store it (e.g. refrigerate after opening). Do not invent shelf life.
+      ["Warnings", ""]              // OWNER TO FILL IN — who should not drink it, pregnancy / medication / allergy warnings, keep out of reach of children, etc. Do not invent warnings.
+    ],
+    returnNote:"Opened herbal drinks cannot be returned unless they arrive damaged, defective, or not as described. Unopened items can be returned within 30 days.",
     link:"",
     badge:"New",
     disclaimer:"These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease."
@@ -933,8 +984,16 @@ const PRODUCTS = [
     price:"$35.00",
     images:["images/suri-herbal-drink-500ml-1000.webp"],
     emoji:"🍇",
-    desc:"Body-balancing herbal wellness drink crafted from a blend of traditional botanical ingredients to support overall well-being, healthy skin and daily vitality.",
-    benefits:["Supports overall wellness and vitality","Helps maintain healthy skin appearance","Provides antioxidant support","Supports healthy aging and general wellness","Helps promote natural beauty from within","Supports daily nutritional wellness","Helps maintain the body's natural balance","Supports an active and healthy lifestyle","Promotes overall health and well-being"],
+    desc:"Body-balancing herbal wellness drink crafted from a blend of traditional botanical ingredients to support overall well-being, healthy skin and daily vitality. 500ml bottle.",
+    benefits:["Supports overall wellness and vitality","Helps maintain healthy skin appearance","Provides antioxidant support","Supports daily nutritional wellness"],
+    // SURI's own facts from the SURI bottle (do not copy DULU's). Leave "" until known.
+    facts:[
+      ["Ingredients", ""],          // OWNER TO FILL IN — list every ingredient, in order, exactly as on the bottle label. Do not invent ingredients.
+      ["How to use", ""],           // OWNER TO FILL IN — dosage, how often, etc. Do not invent dosage.
+      ["Shelf life and storage", ""], // OWNER TO FILL IN — shelf life, expiry / best-before date, and storage. Do not invent shelf life.
+      ["Warnings", ""]              // OWNER TO FILL IN — who should not drink it, pregnancy / medication / allergy warnings, etc. Do not invent warnings.
+    ],
+    returnNote:"Opened herbal drinks cannot be returned unless they arrive damaged, defective, or not as described. Unopened items can be returned within 30 days.",
     link:"",
     badge:"",
     disclaimer:"These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease."
@@ -1044,7 +1103,7 @@ const PRODUCTS = [
     title:"Akiliwo Crystal Hair Removal",
     price:"$10.99",
     freeShipping:true,
-    images:["images/crystal-hair-removal-1000.webp"],
+    images:["images/crystal-hair-removal-pad-1000.webp","images/crystal-hair-removal-1000.webp"],   // photo 1 = frame from the demo video (the actual pad); packaging last
     emoji:"💎",
     desc:"Smooth skin in seconds with no razor, no wax and no creams. This reusable crystal hair eraser has a fine nano-crystal surface that gently buffs hair away and exfoliates as you glide it over your skin in small circles. Rinse it, let it dry, and it's ready to use again.",
     benefits:["Removes hair on arms, legs and other body areas in minutes", "Gentle, virtually painless circular motion: no blades, no nicks or cuts", "Exfoliates as it works, leaving skin feeling soft and smooth", "No chemicals, creams or wax, and no batteries or charging", "Reusable: just rinse with water, dry and use again", "Compact and travel-friendly, perfect for quick touch-ups", "Available in two colors: pink or blue", "Tip: use on clean, dry skin, avoid irritated or broken skin, and moisturize afterward"],
@@ -1062,6 +1121,7 @@ const PRODUCTS = [
     price:"$12.99",
     freeShipping:true,
     images:["images/y38-ear-cleaner-front-1000.webp", "images/y38-ear-cleaner-side-1000.webp", "images/y38-ear-cleaner-back-1000.webp"],
+    boxPhotosOnly:true,   // these photos show only the box: the page shows "Photo coming soon" first. Remove this line once a real photo of the device is first in images.
     emoji:"👂",
     desc:"Stop cleaning your ears blind. The Y38 has a tiny camera in the tip that streams a live view to your phone over Wi-Fi, so you can see exactly what you're doing and clean gently and precisely. Snap photos with one tap, too.",
     benefits:["Built-in camera streams a live HD view to your phone at 30 fps", "Wireless: connects over 2.4 GHz Wi-Fi to a phone app for iPhone and Android (QR code on the box)", "Take a picture with one tap to save or share", "Cordless design, powered by 5V USB", "Slim, lightweight handle with simple one-button control",
@@ -1096,6 +1156,13 @@ const PRODUCTS = [
     emoji:"🏠",
     desc:"A cozy lighted house from Department 56, ready to glow in your holiday village. This red clapboard home has green shutters, a snow-covered shingle roof, a wreath by the columned front porch, and its own \"Shingle Creek House\" sign. Comes in its protective foam packaging with the light cord.",
     benefits:["Genuine Department 56 lighted village piece", "Red clapboard house with green shutters and snow-dusted roof", "Columned front porch, holiday wreath and \"Shingle Creek House\" sign", "Lights up from inside; light cord included", "Comes in protective foam packaging", "Pre-owned: see photo for condition. Questions welcome before you buy."],
+    stock:2,   // owner, 10 Dec 2026: 2 left after one sold on eBay. Shows "Only 2 left in stock"; cart limits qty to this.
+    details:[
+      ["Light tested and works", ""],     // OWNER TO CONFIRM
+      ["Bulb included / bulb type", ""],  // OWNER TO FILL IN
+      ["Dimensions", ""]                  // OWNER TO FILL IN — do not guess
+    ],
+    condition:"",   // OWNER TO FILL IN — any chips, cracks, repairs or wear
     link:"",
     badge:""
   },
@@ -1108,6 +1175,12 @@ const PRODUCTS = [
     emoji:"🔔",
     desc:"\"Christmas Bells\", Department 56's 1996 Special Event Piece from the Heritage Village Collection (item #98711): a snow-capped bell tower with a real hanging bell, snowy evergreen trees, and children pulling the rope to ring in Christmas. Handpainted porcelain accessory for any collector's holiday village display. Comes in its original box.",
     benefits:["Department 56 Heritage Village Collection, \"Christmas Bells\" #98711", "1996 Special Event Piece, handpainted porcelain", "Snow-capped bell tower with a hanging metal bell", "Children gathered to ring the bell, with snowy evergreen trees", "Comes in its original box; the box shows some shelf wear", "Pre-owned: questions welcome before you buy."],
+    details:[
+      ["Dimensions (height / width)", ""],   // OWNER TO FILL IN — do not guess
+      ["Does the bell ring / move?", ""],    // OWNER TO FILL IN
+      ["What's included", "The porcelain piece, and the original box (box shows some shelf wear)."]
+    ],
+    condition:"",   // OWNER TO FILL IN — chips, cracks, repairs, missing pieces, or "No chips or cracks found" if that is true
     link:"",
     badge:""
   },
@@ -1120,6 +1193,13 @@ const PRODUCTS = [
     emoji:"🏘️",
     desc:"Start (or grow) your Christmas village with Department 56's Dickens' Village \"Start A Tradition Set\": two lighted buildings, Morston Steak and Kidney Pie and Faversham Lamps & Oil, plus Victorian figures, a lamp post and snowy evergreen trees. All 13 pieces are included, in the original box.",
     benefits:["Department 56 Dickens' Village Series, \"Start A Tradition Set\", set of 13", "Two lighted buildings: Morston Steak and Kidney Pie and Faversham Lamps & Oil", "Victorian carolers and townsfolk, a lamp post and snowy evergreen trees", "Complete: nothing missing (seller-checked)", "Comes in the original box; the box has torn flaps and creases on the top (see photos)", "Pre-owned: questions welcome before you buy."],
+    boxPhotosOnly:true,   // both photos show only the box. Remove once a photo of all 13 pieces is first in images.
+    details:[
+      ["All 13 pieces included", ""],          // OWNER TO FILL IN — numbered list of the 13 pieces, e.g. "1. Morston Steak and Kidney Pie, 2. Faversham Lamps & Oil, 3. ..."
+      ["Both lighted buildings tested and light up", ""],  // OWNER TO CONFIRM — do not guess
+      ["Light bulbs / cords included for both buildings", ""]  // OWNER TO FILL IN
+    ],
+    condition:"",   // OWNER TO FILL IN — condition of each building and of the figures, in plain words
     link:"",
     badge:""
   },
@@ -1141,6 +1221,7 @@ const PRODUCTS = [
     title:"V&O Coach Lantern & 30\" Shepherd's Hook - Used",
     price:"$10.00",
     images:["images/vo-coach-lantern-shepherds-hook-1000.webp"],
+    boxPhotosOnly:true,   // the photo shows only the box. Remove once a real photo of the lantern is first in images.
     emoji:"🏮",
     desc:"Add old-fashioned warm light to your garden, patio or porch. This V&O Lanterns set pairs an 8\" coach-style oil lantern with a 30\" shepherd's hook that pushes into the ground, so the lantern hangs from its support chain wherever you want it.",
     benefits:["Set includes: 1 x 8\" coach lantern and 1 x 30\" shepherd's hook (per the box)", "Oil lantern with wick tube, wick height adjustment wheel, oil reservoir and fuel funnel", "Shepherd's hook with curved and straight sections, ground spike and support chain", "Great for gardens, patios, walkways and camping", "Safety: never leave a burning lantern unattended; keep fuel away from children", "Pre-owned: the box shows wear. Please ask us about the contents before you buy."],
@@ -1158,7 +1239,7 @@ const PRODUCTS = [
     gtin:"9798170130016",   // ISBN-13 from the back cover barcode
     freeShipping:true,      // the book's Stripe payment link charges $19.99 with no shipping
     formats:[
-      {name:"Hardcover", price:"$19.99", link:"https://buy.stripe.com/cNi14o3Ijdgs2I24Mf6sw03", note:"🚚 Shipping included · 📦 Limited stock, ships from Denver, Colorado"}
+      {name:"Hardcover", price:"$19.99", link:"https://buy.stripe.com/cNi14o3Ijdgs2I24Mf6sw03", note:"🚚 FREE shipping when bought on its own or in an order of $50+ (in a smaller mixed order, standard $5.99 shipping applies) · 📦 Limited stock, ships from Denver, Colorado"}
       // eBook hidden for now. To bring it back, remove the // below:
       // ,{name:"eBook", price:"$9.99", link:""}
     ],
@@ -1252,6 +1333,13 @@ const PRODUCTS = [
     emoji:"📚",
     desc:"A stranger is found murdered in the village bistro, and Chief Inspector Armand Gamache is called back to the peaceful Quebec village of Three Pines, where everyone seems to have something to hide. The fifth book in Louise Penny's beloved Chief Inspector Gamache series, from the #1 New York Times bestselling author.",
     benefits:["Hardcover with dust jacket", "Book 5 of the Chief Inspector Gamache series", "Set in the cozy but secretive village of Three Pines, Quebec", "Perfect for fans of atmospheric mysteries and crime fiction", "Pre-owned: see photo for condition"],
+    details:[
+      ["Author", "Louise Penny"],
+      ["Format", "Hardcover with dust jacket"],
+      ["ISBN", ""],              // OWNER TO FILL IN
+      ["Publication year", ""]   // OWNER TO FILL IN
+    ],
+    condition:"",   // OWNER TO FILL IN — grade (Very Good / Good / Acceptable) + wear, marks, dust jacket condition, whether pages are clean
     link:"",
     badge:""
   },
@@ -1452,6 +1540,8 @@ const PRODUCTS = [
     sub:"Bundles",
     title:"Big Boxed Special - Used Book / DVD / CD Bundle Lot - Sale",
     price:"$10.00",
+    hidden:true,   // HIDDEN from the shop (no photo, no contents list). To show it again: add a real photo of the box and its contents,
+                   // a full list of every book/DVD/CD (title + format), the total number of items and a condition note, then delete this line.
     images:[],
     emoji:"📦",
     desc:"",
@@ -1700,6 +1790,8 @@ const PRODUCTS = [
     badge:""
   }
 ];
+// products marked hidden:true are left out of the whole site (and can't be bought)
+PRODUCTS.splice(0, PRODUCTS.length, ...PRODUCTS.filter(p=>!p.hidden));
 
 /* ---- Blog posts (edit freely) ---- */
 const POSTS = [
@@ -1732,16 +1824,19 @@ function imgAttrs(src, sizes){
 function galleryHTML(p){
   // accept either images:[...] (new) or a single image:"" (old) for safety
   const imgs = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
-  if(!imgs.length) return `<div class="ph-emoji">${p.emoji||'📦'}</div>`;
-  const slides = imgs.map((src,i)=>
-    `<img class="gal-img${i===0?' active':''}" ${imgAttrs(src,'(max-width: 600px) 92vw, 290px')} alt="${esc(p.title)} photo ${i+1}" onerror="this.classList.add('broken')">`
+  const coming = `<div class="ph-coming${imgs.length?' gal-img active':''}"><span>📷</span><b>Photo coming soon</b><small>Ask us for photos: +1 720 799 4089</small></div>`;
+  if(!imgs.length) return coming;
+  const first = p.boxPhotosOnly ? 1 : 0;   // box-only photos: "photo coming soon" first, box photos after it
+  const slides = (first ? coming : '') + imgs.map((src,i)=>
+    `<img class="gal-img${i+first===0?' active':''}" ${imgAttrs(src,'(max-width: 600px) 92vw, 290px')} alt="${esc(p.title)} photo ${i+1}${p.boxPhotosOnly?' (box)':''}" onerror="this.classList.add('broken')">`
   ).join('');
+  const n = imgs.length + first;
   let extra = '';
-  if(imgs.length>1){
-    extra = `<span class="gal-count">📷 ${imgs.length}</span>
+  if(n>1){
+    extra = `<span class="gal-count">📷 ${n}</span>
       <button class="gal-btn prev" data-dir="-1" aria-label="Previous picture">‹</button>
       <button class="gal-btn next" data-dir="1" aria-label="Next picture">›</button>
-      <div class="gal-dots">${imgs.map((_,i)=>`<span class="gal-dot${i===0?' on':''}" data-i="${i}"></span>`).join('')}</div>`;
+      <div class="gal-dots">${Array.from({length:n},(_,i)=>`<span class="gal-dot${i===0?' on':''}" data-i="${i}"></span>`).join('')}</div>`;
   }
   return `<div class="gal" data-idx="0">${slides}${extra}</div>`;
 }
@@ -1763,7 +1858,11 @@ const CHECKOUT_IDS = (()=>{
   PRODUCTS.forEach(p=>{ const s = PAGE_SLUGS.get(p); let id = s.slice(0,50).replace(/-$/,''), n = 2; while(used.has(id)) id = `${s.slice(0,46)}-${n++}`; used.add(id); map.set(p, id); });
   return map;
 })();
-const checkoutBtn = p => (p.directCardLink && p.link) ? `<a class="buy buy-card" href="${p.link}" rel="noopener">💳 Buy now with card</a>` : `<a class="buy buy-card" href="checkout.html?products=${encodeURIComponent(CHECKOUT_IDS.get(p)+':1')}">💳 Buy now with card</a>`;
+// Buy Now always goes to checkout.html first, so the buyer sees subtotal, shipping, tax and total before the card page
+const buyNowBtn = p => `<a class="buy buy-card" href="checkout.html?products=${encodeURIComponent(CHECKOUT_IDS.get(p)+':1')}">⚡ Buy Now</a>`;
+const addCartBtn = p => `<button type="button" class="buy buy-add" data-add-to-cart="${CHECKOUT_IDS.get(p)}">🛒 Add to Cart</button>`;
+const checkoutBtn = p => addCartBtn(p) + buyNowBtn(p);   // every product: "Add to Cart" AND "Buy Now"
+const stockNote = p => /sold/i.test(p.badge||'') ? '<span class="stock-note out">Out of stock</span>' : (Number(p.stock)>0 ? `<span class="stock-note">Only ${Number(p.stock)} left in stock</span>` : '<span class="stock-note">✅ In stock</span>');
 function productCard(p){
   const sold = (p.badge||"").toLowerCase().includes("sold");
   const hasLink = p.link && p.link.trim().length > 0;
@@ -1782,14 +1881,17 @@ function productCard(p){
       ${p.sub?`<span class="cat-label">${esc(p.sub)}</span>`:''}
       <h3><a href="${pageOf(p)}">${esc(p.title)}</a></h3>
       <p class="desc">${esc(p.desc)}</p>
+      <p class="ship-note">${shipNote(p)}</p>
       <a class="more-link" href="${pageOf(p)}">See full details & photos →</a>
       ${benefits}
       ${p.disclaimer ? `<p class="fda">${esc(p.disclaimer)}</p>` : ''}
-      <div class="foot"><span class="price">${esc(p.price)}</span></div>
+      <div class="foot"><span class="price">${esc(p.price)}</span>${stockNote(p)}</div>
       <div class="buy-row">${actions}</div>
     </div>
   </article>`;
 }
+// one shipping line everywhere: $5.99 · FREE on orders $50+ (items marked freeShipping explain exactly when they ship free)
+const shipNote = p => p.freeShipping ? '🚚 FREE shipping when bought on its own or in an order of $50+' : (parseFloat(String(p.price).replace(/[^0-9.]/g,''))>=50 ? '🚚 Shipping: FREE' : '🚚 Shipping: $5.99 · FREE on orders $50+');
 function featuredCard(p){
   const sold = (p.badge||"").toLowerCase().includes("sold");
   const badge = p.badge ? `<span class="badge ${sold?'sold':''}">${esc(p.badge)}</span>` : '';
@@ -1879,18 +1981,22 @@ function loadAds(){
   }).catch(()=>{});
 }
 function renderSection(cat,elId){
-  // sponsored products (ads.json) first, in ads.json order; the rest keep their order
+  // The shop's own order (sponsored products are NOT moved first; they have their own row further down).
+  // Shop section: Herbal Wellness first (DULU, SURI), then in December Christmas & Home (Department 56 first).
+  const december = new Date().getMonth()===11;
+  const rank = p => p.sub==='Herbal Wellness' ? 0 : (december && p.sub==='Christmas & Home') ? (/^Department 56/.test(p.title)?1:2) : 3;
   const items = PRODUCTS.filter(p=>p.category===cat).map((p,i)=>[p,i])
-    .sort((a,b)=>(adRank(a[0])-adRank(b[0])) || (a[1]-b[1])).map(x=>x[0]);
+    .sort((a,b)=>cat==='shop' ? (rank(a[0])-rank(b[0])) || (a[1]-b[1]) : a[1]-b[1]).map(x=>x[0]);
+  const sec = document.getElementById(cat);
+  if(sec && cat==='digital') sec.hidden = !items.length;   // never show an empty section
   const el = document.getElementById(elId);
   el.innerHTML = items.length
     ? items.map(p=>{
         let html = p.featured?featuredCard(p):productCard(p);
-        if(adRank(p) < Infinity) html = html.replace('<div class="body">', `<div class="body"><span class="sp-badge">${esc(ADS.label)}</span>`);
         const q = [p.title,p.sub,p.desc,p.author,p.badge].join(' ').toLowerCase();
         return html.replace('<article class="prod', `<article data-sub="${esc(p.sub||'')}" data-q="${esc(q)}" class="prod`);
       }).join('') + `<div class="no-match" hidden>No matching items here.</div>`
-    : `<div class="empty">No items yet — add some in the PRODUCTS list (or use #admin).</div>`;
+    : '';
   const chips = document.getElementById('chips-'+cat);
   if(chips){
     const subs = subsOf(cat);
@@ -1967,7 +2073,7 @@ loadAds();
     if(m){
       const offer = {"@type":"Offer", price:m[0], priceCurrency:"USD", url:'https://www.akiliwomarketplace.com/'+pageOf(p),
         availability:/sold/i.test(p.badge||'') ? "https://schema.org/SoldOut" : "https://schema.org/InStock"};
-      if(/\b(used|pre-owned)\b/i.test([p.title,p.badge,p.desc].join(' '))) offer.itemCondition = "https://schema.org/UsedCondition";
+      if(/\b(used|pre-owned)\b/i.test([p.title,p.badge,p.desc,...(p.benefits||[])].join(' '))) offer.itemCondition = "https://schema.org/UsedCondition";
       prod.offers = offer;
     }
     return {"@type":"ListItem", position:i+1, item:prod};
@@ -1986,7 +2092,8 @@ function orderButtons(p){
   return card + `<a class="buy buy-wa" href="https://wa.me/17207994089?text=${waMsg}" target="_blank" rel="noopener">💬 Order on WhatsApp</a>`;
 }
 // one card per video; a video with order:1 is shown first
-const VIDEO_ITEMS = PRODUCTS.flatMap(p=>(p.videos||[]).map(v=>({p,v}))).sort((a,b)=>(a.v.order||99)-(b.v.order||99));
+// ONE video per product on the homepage (its order:1 video, else its first one); the others stay on the product
+const VIDEO_ITEMS = PRODUCTS.filter(p=>(p.videos||[]).length).map(p=>({p, v:[...p.videos].sort((a,b)=>(a.order||99)-(b.order||99))[0]})).sort((a,b)=>(a.v.order||99)-(b.v.order||99));
 const vidRow = document.getElementById('vid-row');
 if(!VIDEO_ITEMS.length){ document.getElementById('videos').style.display='none'; }
 vidRow.innerHTML = VIDEO_ITEMS.map(({p,v},i)=>`
@@ -2053,6 +2160,16 @@ document.getElementById('grid-blog').innerHTML = POSTS.map(b=>`
       <a class="read" href="${b.link}">Read more →</a>
     </div>
   </article>`).join('');
+
+/* ---- "What buyers say": only real, owner-approved reviews from PRODUCTS[].reviews ---- */
+(function(){
+  const rv = PRODUCTS.flatMap(p=>(p.reviews||[]).filter(r=>r&&r.name&&r.rating&&r.text).map(r=>({p,r})));
+  if(!rv.length) return;
+  document.getElementById('buyers-say-list').innerHTML = rv.slice(0,6).map(({p,r})=>`<div class="policy-card"><div class="ic">${'★'.repeat(Math.round(r.rating))}</div><p>“${esc(r.text)}”</p><h3>${esc(r.name)}</h3><a href="${pageOf(p)}">${esc(p.title)}</a></div>`).join('');
+  document.getElementById('buyers-say').hidden = false;
+})();
+/* Christmas delivery note (text from assets/product.js, dates in assets/shop-config.js) */
+(function(){ const el=document.getElementById('xmas-note'); const t = window.akChristmasNote && window.akChristmasNote(); if(el && t){ el.innerHTML=t; el.hidden=false; } })();
 
 /* ============ NAV + UI ============ */
 document.getElementById('yr').textContent = new Date().getFullYear();

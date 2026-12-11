@@ -28,7 +28,7 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     gtag('js', new Date());
     gIds.forEach(function (id) { gtag('config', id); });
-    var GA = {ViewContent: 'view_item', InitiateCheckout: 'begin_checkout', Purchase: 'purchase'};
+    var GA = {ViewContent: 'view_item', AddToCart: 'add_to_cart', InitiateCheckout: 'begin_checkout', Purchase: 'purchase'};
     senders.push(function (event, p) {
       if (!GA[event]) return;
       var g = {currency: p.currency || 'USD', value: p.value,

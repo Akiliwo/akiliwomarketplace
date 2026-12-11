@@ -14,3 +14,12 @@ window.AKILIWO_META_PIXEL = '29222531567359894';
    Empty = off. */
 window.AKILIWO_GOOGLE_TAG = 'G-KEK21CHZGK';
 window.AKILIWO_GOOGLE_ADS_PURCHASE = '';
+
+/* CHRISTMAS DELIVERY NOTE (homepage + Christmas & Home products, shown in December only).
+   USPS_SHIP_BY: USPS's recommended last ship date for Christmas delivery by Ground Advantage
+   (lower 48 states). For 2026 USPS says Thursday, December 17 (usps.com/holiday).
+   CHRISTMAS_ORDER_BY: OWNER TO FILL IN — your real last ORDER date that still lets you pack and ship
+   by the USPS date, as 'YYYY-MM-DD' (e.g. '2026-12-15'). While it is empty the note tells buyers the
+   USPS ship-by date and to order as soon as possible. The note hides itself after the date. */
+window.AKILIWO_USPS_SHIP_BY = '2026-12-17';
+window.AKILIWO_CHRISTMAS_ORDER_BY = '';

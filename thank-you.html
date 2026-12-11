@@ -20,7 +20,10 @@ try {
   }
 } catch (e) {}
 </script>
-<style>.thanks{max-width:640px;margin:40px auto;text-align:center}.thanks .big{font-size:3.5rem}.thanks p{margin:12px 0}.thanks .btn{margin-top:14px}</style>
+<style>.thanks{max-width:640px;margin:40px auto;text-align:center}.thanks .big{font-size:3.5rem}.thanks p{margin:12px 0}.thanks .btn{margin-top:14px}
+.ref{font-size:1.1rem}.order{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-align:left;margin:16px 0}
+.order h2{font:900 1.1rem Georgia,serif;color:var(--green);margin-bottom:6px}.order ul{list-style:none}
+.order li,.order .r{display:flex;justify-content:space-between;gap:12px;margin:4px 0}.order .t{font-weight:900;color:var(--green);border-top:1px solid var(--line);padding-top:6px}</style>
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="./"><span class="mark">A</span> Akiliwo Marketplace</a></div></header>
@@ -28,12 +31,35 @@ try {
   <section class="thanks">
     <div class="big">🎉</div>
     <h1>Thank you for your order!</h1>
+    <p id="ref" class="ref" hidden></p>
     <p>Your card payment was received. A receipt is on its way to your email.</p>
-    <p>We'll pack your order in Denver, Colorado and email you when it ships.</p>
-    <p class="ask">Questions about your order? Call or text <a href="tel:+17207994089">+1 720 799 4089</a> or email <a href="mailto:info@akiliwomarketplace.com">info@akiliwomarketplace.com</a>.</p>
-    <a class="btn card" href="./#browse">Keep shopping</a>
+    <div id="order" class="order" hidden></div>
+    <p><b>Delivery estimate:</b> 5–8 business days. We pack your order in Denver, Colorado and email you when it ships.</p>
+    <p class="ask">Questions? Call or text <a href="tel:+17207994089">+1 720 799 4089</a> or email <a href="mailto:info@akiliwomarketplace.com">info@akiliwomarketplace.com</a>.</p>
+    <p class="ask">Happy with your order? We'd love a review — open the product's page and use “Write a review”.</p>
+    <a class="btn card" href="shop.html">Keep shopping</a>
   </section>
 </main>
+<script>
+/* Order confirmation: order reference from the Stripe session id in the address; items + totals
+   saved by checkout.html just before the buyer went to the payment page (same tab). */
+(function () {
+  var m = location.search.match(/[?&]order=(cs_[\w]+)/);
+  var money = function (n) { return '$' + Number(n).toFixed(2); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  if (m) { var r = document.getElementById('ref'); r.innerHTML = 'Order number: <b>AKM-' + m[1].slice(-8).toUpperCase() + '</b>'; r.hidden = false; }
+  var o = null; try { o = JSON.parse(sessionStorage.getItem('ak_order') || 'null'); } catch (e) {}
+  if (!o || !m) return;
+  var el = document.getElementById('order');
+  el.innerHTML = '<h2>Your order</h2><ul>' + o.items.map(function (i) { return '<li><span>' + i.qty + ' × ' + esc(i.title) + '</span><span>' + money(i.price * i.qty) + '</span></li>'; }).join('') + '</ul>' +
+    '<div class="r"><span>Subtotal</span><span>' + money(o.subtotal) + '</span></div>' +
+    '<div class="r"><span>Shipping</span><span>' + (o.ship ? money(o.ship) : 'FREE') + '</span></div>' +
+    '<div class="r"><span>Tax</span><span>' + money(o.tax || 0) + '</span></div>' +
+    '<div class="r t"><span>Total paid</span><span>' + money(o.total) + '</span></div>';
+  el.hidden = false;
+  if (o.fromCart) { try { localStorage.removeItem('ak_cart'); } catch (e) {} }
+})();
+</script>
 <footer><div class="wrap">© Akiliwo Marketplace LLC · Denver, Colorado · <a href="./">Home</a> · <a href="shipping.html">Shipping &amp; FAQ</a> · <a href="./#returns">Returns</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="./#contact">Contact</a></div></footer>
 </body>
 </html>
